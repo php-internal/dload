@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "aba76e4554d1fa3184a53015f9c53d35",
+    "content-hash": "4a61b9987b08c8d6d638abb935bde9b2",
     "packages": [
         {
             "name": "internal/container",
@@ -2534,71 +2534,6 @@
             "published-time": "2026-08-19T19:38:57+00:00"
         },
         {
-            "name": "phpstan/phpstan",
-            "version": "2.3.7",
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/phpstan/phpstan/zipball/90c91c2498849ab8cc4e873864bbf1cb2bf6ea12",
-                "reference": "90c91c2498849ab8cc4e873864bbf1cb2bf6ea12",
-                "shasum": ""
-            },
-            "require": {
-                "php": "^7.4|^8.0"
-            },
-            "conflict": {
-                "phpstan/phpstan-shim": "*"
-            },
-            "bin": [
-                "phpstan",
-                "phpstan.phar"
-            ],
-            "type": "library",
-            "autoload": {
-                "files": [
-                    "bootstrap.php"
-                ]
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Ondřej Mirtes"
-                },
-                {
-                    "name": "Markus Staab"
-                },
-                {
-                    "name": "Vincent Langlet"
-                }
-            ],
-            "description": "PHPStan - PHP Static Analysis Tool",
-            "keywords": [
-                "dev",
-                "static analysis"
-            ],
-            "support": {
-                "docs": "https://phpstan.org/user-guide/getting-started",
-                "forum": "https://github.com/phpstan/phpstan/discussions",
-                "issues": "https://github.com/phpstan/phpstan/issues",
-                "security": "https://github.com/phpstan/phpstan/security/policy",
-                "source": "https://github.com/phpstan/phpstan-src"
-            },
-            "funding": [
-                {
-                    "url": "https://github.com/ondrejmirtes",
-                    "type": "github"
-                },
-                {
-                    "url": "https://github.com/phpstan",
-                    "type": "github"
-                }
-            ],
-            "time": "2026-11-19T10:31:11+00:00",
-            "published-time": "2026-11-19T10:31:27+00:00"
-        },
-        {
             "name": "psr/event-dispatcher",
             "version": "1.0.0",
             "source": {
@@ -2648,64 +2583,6 @@
             },
             "time": "2019-01-08T18:20:26+00:00",
             "published-time": "2019-03-25T15:31:44+00:00"
-        },
-        {
-            "name": "rector/rector",
-            "version": "2.9.2",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/rectorphp/rector.git",
-                "reference": "8a06053cae42915224f9357566162ccb1076001a"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/rectorphp/rector/zipball/8a06053cae42915224f9357566162ccb1076001a",
-                "reference": "8a06053cae42915224f9357566162ccb1076001a",
-                "shasum": ""
-            },
-            "require": {
-                "php": "^7.4|^8.0",
-                "phpstan/phpstan": "^2.3.5"
-            },
-            "conflict": {
-                "rector/rector-doctrine": "*",
-                "rector/rector-downgrade-php": "*",
-                "rector/rector-phpunit": "*",
-                "rector/rector-symfony": "*"
-            },
-            "bin": [
-                "bin/rector"
-            ],
-            "type": "library",
-            "autoload": {
-                "files": [
-                    "bootstrap.php"
-                ]
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "description": "Instant Upgrade and Automated Refactoring of any PHP code",
-            "homepage": "https://getrector.com/",
-            "keywords": [
-                "automation",
-                "dev",
-                "migration",
-                "refactoring"
-            ],
-            "support": {
-                "issues": "https://github.com/rectorphp/rector/issues",
-                "source": "https://github.com/rectorphp/rector/tree/2.9.2"
-            },
-            "funding": [
-                {
-                    "url": "https://github.com/tomasvotruba",
-                    "type": "github"
-                }
-            ],
-            "time": "2026-11-24T23:34:02+00:00",
-            "published-time": "2026-11-24T23:34:08+00:00"
         },
         {
             "name": "roxblnfk/unpoly",
@@ -3178,75 +3055,6 @@
             ],
             "time": "2026-08-06T07:43:13+00:00",
             "published-time": "2026-08-06T07:43:17+00:00"
-        },
-        {
-            "name": "testo/bridge-rector",
-            "version": "0.2.7",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/php-testo/bridge-rector.git",
-                "reference": "557a8797a6963eda250bf2d14cce7a2dff6737e2"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/php-testo/bridge-rector/zipball/557a8797a6963eda250bf2d14cce7a2dff6737e2",
-                "reference": "557a8797a6963eda250bf2d14cce7a2dff6737e2",
-                "shasum": ""
-            },
-            "require": {
-                "internal/path": "^1.2",
-                "php": ">=8.2",
-                "rector/rector": "^2.6.4"
-            },
-            "require-dev": {
-                "testo/assert": "^0.1.15",
-                "testo/data": "^0.1.9",
-                "testo/filter": "^0.1.8",
-                "testo/testo": "0.10.49 - 1"
-            },
-            "suggest": {
-                "testo/testo": "To test your Rector rules inline with the bundled Testo\\Bridge\\Rector\\Testing harness."
-            },
-            "type": "library",
-            "extra": {
-                "branch-alias": {
-                    "dev-1.x": "1.x-dev"
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "Testo\\Bridge\\Rector\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "BSD-3-Clause"
-            ],
-            "authors": [
-                {
-                    "name": "Aleksei Gagarin (roxblnfk)",
-                    "homepage": "https://github.com/roxblnfk"
-                }
-            ],
-            "description": "Rector rules to convert test suites between PEST, PHPUnit and Testo.",
-            "keywords": [
-                "migration",
-                "pest",
-                "phpunit",
-                "rector",
-                "testo"
-            ],
-            "support": {
-                "source": "https://github.com/php-testo/bridge-rector/tree/0.2.7"
-            },
-            "funding": [
-                {
-                    "url": "https://boosty.to/roxblnfk",
-                    "type": "boosty"
-                }
-            ],
-            "time": "2026-09-19T22:12:47+00:00",
-            "published-time": "2026-09-19T22:12:55+00:00"
         },
         {
             "name": "testo/bridge-symfony-console",
