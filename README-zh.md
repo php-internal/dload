@@ -88,7 +88,7 @@ DLoad 解决了 PHP 项目中的一个实际问题：如何在分发 PHP 代码�
 ### 安装
 
 ```bash
-composer require internal/dload -W
+composer require internal/dload
 ```
 
 [![PHP](https://img.shields.io/packagist/php-v/internal/dload.svg?style=flat-square&logo=php)](https://packagist.org/packages/internal/dload)
@@ -101,7 +101,7 @@ composer require internal/dload -W
 1. **通过 Composer 安装 DLoad**：
 
     ```bash
-    composer require internal/dload -W
+    composer require internal/dload
     ```
 
     你也可以从 [GitHub 发布页面](https://github.com/php-internal/dload/releases) 下载最新版本。
@@ -727,7 +727,7 @@ composer install
 ```bash
 # 使用 DLoad 开始新项目
 composer init
-composer require internal/dload -W
+composer require internal/dload
 ./vendor/bin/dload init
 ./vendor/bin/dload get
 ```

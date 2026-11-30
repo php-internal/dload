@@ -89,7 +89,7 @@ DLoad решает распространённую проблему в PHP-пр
 ### Установка
 
 ```bash
-composer require internal/dload -W
+composer require internal/dload
 ```
 
 [![PHP](https://img.shields.io/packagist/php-v/internal/dload.svg?style=flat-square&logo=php)](https://packagist.org/packages/internal/dload)
@@ -102,7 +102,7 @@ composer require internal/dload -W
 1. **Установите DLoad через Composer**:
 
     ```bash
-    composer require internal/dload -W
+    composer require internal/dload
     ```
 
 Альтернативно можно скачать последний релиз с [GitHub releases](https://github.com/php-internal/dload/releases).
@@ -743,7 +743,7 @@ composer install
 ```bash
 # Начать новый проект с DLoad
 composer init
-composer require internal/dload -W
+composer require internal/dload
 ./vendor/bin/dload init
 ./vendor/bin/dload get
 ```
