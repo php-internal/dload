@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "191315420ac028ae46592413a6755d20",
+    "content-hash": "6ba1b65fd211cbe59bc18a16c2bf7f07",
     "packages": [
         {
             "name": "internal/container",
@@ -4010,65 +4010,6 @@
             "published-time": "2026-11-28T17:48:41+00:00"
         },
         {
-            "name": "php-cs-fixer/shim",
-            "version": "v3.95.32",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/PHP-CS-Fixer/shim.git",
-                "reference": "c95a290fc4486d4a68fb75f88d7b166f4141686a"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/PHP-CS-Fixer/shim/zipball/c95a290fc4486d4a68fb75f88d7b166f4141686a",
-                "reference": "c95a290fc4486d4a68fb75f88d7b166f4141686a",
-                "shasum": ""
-            },
-            "require": {
-                "ext-json": "*",
-                "ext-tokenizer": "*",
-                "php": "^7.4 || ^8.0"
-            },
-            "replace": {
-                "friendsofphp/php-cs-fixer": "self.version"
-            },
-            "suggest": {
-                "ext-dom": "For handling output formats in XML",
-                "ext-mbstring": "For handling non-UTF8 characters."
-            },
-            "bin": [
-                "php-cs-fixer",
-                "php-cs-fixer.phar"
-            ],
-            "type": "application",
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Fabien Potencier",
-                    "email": "fabien@symfony.com"
-                },
-                {
-                    "name": "Dariusz Rumiński",
-                    "email": "dariusz.ruminski@gmail.com"
-                }
-            ],
-            "description": "A tool to automatically fix PHP code style",
-            "support": {
-                "issues": "https://github.com/PHP-CS-Fixer/shim/issues",
-                "source": "https://github.com/PHP-CS-Fixer/shim/tree/v3.95.32"
-            },
-            "funding": [
-                {
-                    "url": "https://github.com/keradus",
-                    "type": "github"
-                }
-            ],
-            "time": "2026-11-17T18:09:48+00:00",
-            "published-time": "2026-11-17T18:09:58+00:00"
-        },
-        {
             "name": "phpdocumentor/reflection-common",
             "version": "2.2.1",
             "source": {
@@ -5068,63 +5009,6 @@
             ],
             "time": "2025-12-15T09:00:41+00:00",
             "published-time": "2025-12-15T09:00:51+00:00"
-        },
-        {
-            "name": "spiral/code-style",
-            "version": "v2.4.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/spiral/code-style.git",
-                "reference": "e6bb5468e3302c12ed37ab726020b906c55abee4"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/spiral/code-style/zipball/e6bb5468e3302c12ed37ab726020b906c55abee4",
-                "reference": "e6bb5468e3302c12ed37ab726020b906c55abee4",
-                "shasum": ""
-            },
-            "require": {
-                "php": ">=8.2",
-                "php-cs-fixer/shim": "^3.64"
-            },
-            "require-dev": {
-                "spiral/dumper": "^3.3",
-                "testo/testo": "^0.10.55",
-                "vimeo/psalm": "^6 || ^7"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "Spiral\\CodeStyle\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Aleksandr Novikov",
-                    "email": "aleksandr.novikov@spiralscout.com"
-                },
-                {
-                    "name": "Aleksei Gagarin",
-                    "email": "alexey.gagarin@spiralscout.com"
-                }
-            ],
-            "description": "Code style and static analysis tools rulesets collection",
-            "homepage": "https://github.com/spiral/code-style",
-            "support": {
-                "source": "https://github.com/spiral/code-style/tree/v2.4.0"
-            },
-            "funding": [
-                {
-                    "url": "https://github.com/sponsors/spiral",
-                    "type": "github"
-                }
-            ],
-            "time": "2026-10-10T00:03:38+00:00",
-            "published-time": "2026-10-10T00:03:50+00:00"
         },
         {
             "name": "symfony/filesystem",

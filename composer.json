@@ -40,7 +40,6 @@
         "dereuromark/composer-prefer-lowest": "^0.1.10",
         "llm/skills": "^1.9",
         "roxblnfk/unpoly": "^1.8.1",
-        "spiral/code-style": "^2.3.1",
         "testo/bridge-mockery": "^0.1.2",
         "testo/bridge-rector": "^0.2.4",
         "testo/testo": "^0.10.46",
@@ -80,15 +79,15 @@
         "bamarni-bin": {
             "bin-links": true,
             "forward-command": false,
-            "target-directory": "tools"
+            "target-directory": "vendor-bin"
         },
         "skills": {
             "source": "skills"
         }
     },
     "scripts": {
-        "cs:diff": "php-cs-fixer fix --dry-run -v --diff",
-        "cs:fix": "php-cs-fixer fix -v",
+        "cs:diff": "php-cs-fixer fix --dry-run -v --diff --config=vendor-bin/code-style/.php-cs-fixer.dist.php",
+        "cs:fix": "php-cs-fixer fix -v --config=vendor-bin/code-style/.php-cs-fixer.dist.php",
         "infect": [
             "@putenv XDEBUG_MODE=coverage",
             "roave-infection-static-analysis-plugin --configuration=infection.json.dist"
@@ -102,9 +101,9 @@
         "psalm:ci": "psalm --output-format=github --shepherd --show-info=false --stats --threads=4",
         "refactor": "rector process --config=rector.php",
         "refactor:ci": "rector process --config=rector.php --dry-run --ansi",
-        "structarmed": "structarmed analyse --config=tools/structarmed/structarmed.php",
-        "structarmed:baseline": "structarmed analyse --config=tools/structarmed/structarmed.php --generate-baseline=tools/structarmed/baseline.php",
-        "structarmed:ci": "structarmed analyse --config=tools/structarmed/structarmed.php --no-progress --report=github",
+        "structarmed": "structarmed analyse --config=vendor-bin/structarmed/structarmed.php",
+        "structarmed:baseline": "structarmed analyse --config=vendor-bin/structarmed/structarmed.php --generate-baseline=vendor-bin/structarmed/baseline.php",
+        "structarmed:ci": "structarmed analyse --config=vendor-bin/structarmed/structarmed.php --no-progress --report=github",
         "test": [
             "testo --ansi --no-coverage"
         ],
