@@ -2,8 +2,6 @@
 
 on:  # yamllint disable-line rule:truthy
   pull_request:
-    branches:
-      - 1.x
   push:
     branches:
       - 1.x
@@ -12,6 +10,10 @@ name: 🧐 Lint commits and YAML
 
 permissions:
   contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   commit-linting:

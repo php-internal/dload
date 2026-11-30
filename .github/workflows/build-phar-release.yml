@@ -13,9 +13,14 @@ on:  # yamllint disable-line rule:truthy
 
 name: 📦 Build PHAR release
 
+permissions:
+  contents: read
+
 jobs:
   build-release:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write  # attaches the PHAR to the release
     timeout-minutes: 4
     strategy:
       matrix:
@@ -34,6 +39,8 @@ jobs:
     steps:
       - name: 📦 Check out the codebase
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: 🛠️ Setup PHP
         uses: shivammathur/setup-php@v2

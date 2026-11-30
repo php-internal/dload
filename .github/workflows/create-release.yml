@@ -12,6 +12,7 @@ name: 📦 Create release
 
 permissions:
   contents: write
+  issues: write
   pull-requests: write
 
 jobs:
@@ -38,6 +39,7 @@ jobs:
         with:
           ref: ${{ fromJSON(steps.release.outputs.pr).headBranchName }}
           fetch-depth: 0 # the action needs the full git history
+          # Credentials stay: the badge commit below is pushed to the release PR branch.
 
       - name: ✨ Update Vibe Index badge
         if: ${{ steps.release.outputs.prs_created == 'true' }}
@@ -77,7 +79,7 @@ jobs:
     if: ${{ needs.release.outputs.release_created == 'true' }}
     permissions:
       contents: write
-    uses: ./.github/workflows/buld-bin-release.yml
+    uses: ./.github/workflows/build-bin-release.yml
     with:
       tag: ${{ needs.release.outputs.tag_name }}
     secrets: inherit
