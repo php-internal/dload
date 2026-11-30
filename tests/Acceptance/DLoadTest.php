@@ -19,6 +19,7 @@ use Symfony\Component\Console\Style\StyleInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 use Testo\Assert;
 use Testo\Codecov\Covers;
+use Testo\Filter\Group;
 use Testo\Lifecycle\AfterTest;
 use Testo\Lifecycle\BeforeTest;
 use Testo\Retry;
@@ -31,6 +32,7 @@ use Testo\Test;
  * Requires internet connectivity to download actual software packages.
  */
 #[Covers(DLoad::class)]
+#[Group('network')]
 #[Retry(maxAttempts: 3)]
 final class DLoadTest
 {
