@@ -28,7 +28,7 @@ Tokens the OS/arch matchers recognise (case-insensitive, bounded by `_` or a wor
 
 | Kind | Tokens |
 |---|---|
-| OS   | `windows`, `linux`, `darwin`, `macos`, `osx`, `alpine`, `bsd`, `freebsd`, `win32`, `win64`, `android` (wins over `linux`) |
+| OS   | `windows`, `linux`, `darwin`, `macos`, `osx`, `alpine`, `bsd`, `freebsd`, `win`, `win32`, `win64`, `android` (wins over `linux`) |
 | Arch | `amd64`, `arm64`, `aarch64`, `aarch_64`, `aarch-64`, `x86_64`, `x86-64`, `x64`, `win64` |
 | Libc | `musl`, `musleabi*`, `alpine`; `gnu`, `gnueabi*`, `glibc`; none means glibc |
 

@@ -148,6 +148,16 @@ final class AssetSelectionTest
         'tool_integrity.bzl',
     ];
 
+    /**
+     * Assets of the dolthub/doltlite v0.51.16 release: `win` for Windows and `osx` for macOS.
+     */
+    private const DOLTLITE_ASSETS = [
+        'doltlite-lib-linux-arm64-0.51.16.zip',
+        'doltlite-lib-linux-x64-0.51.16.zip',
+        'doltlite-lib-osx-arm64-0.51.16.zip',
+        'doltlite-lib-win-x64-0.51.16.zip',
+    ];
+
     private string $tempDir;
 
     public static function provideBunHosts(): \Generator
@@ -190,6 +200,13 @@ final class AssetSelectionTest
         yield 'macOS x64' => [OperatingSystem::Darwin, Architecture::X86_64, 'protoc-36.2-osx-x86_64.zip'];
         yield 'macOS arm64' => [OperatingSystem::Darwin, Architecture::ARM_64, 'protoc-36.2-osx-aarch_64.zip'];
         yield 'Windows x64' => [OperatingSystem::Windows, Architecture::X86_64, 'protoc-36.2-win64.zip'];
+    }
+
+    public static function provideDoltliteHosts(): \Generator
+    {
+        yield 'Linux x64' => [OperatingSystem::Linux, Architecture::X86_64, 'doltlite-lib-linux-x64-0.51.16.zip'];
+        yield 'macOS arm64' => [OperatingSystem::Darwin, Architecture::ARM_64, 'doltlite-lib-osx-arm64-0.51.16.zip'];
+        yield 'Windows x64' => [OperatingSystem::Windows, Architecture::X86_64, 'doltlite-lib-win-x64-0.51.16.zip'];
     }
 
     #[DataProvider('provideBunHosts')]
@@ -309,6 +326,31 @@ final class AssetSelectionTest
         );
 
         Assert::same($result->file->getFilename(), 'protoc-36.2-osx-universal_binary.zip');
+    }
+
+    #[DataProvider('provideDoltliteHosts')]
+    #[Test]
+    public function doltliteBuildForTheHostIsSelected(OperatingSystem $os, Architecture $arch, string $expected): void
+    {
+        $result = $this->download(
+            Software::fromArray([
+                'name' => 'DoltLite',
+                'alias' => 'doltlite',
+                'repositories' => [[
+                    'type' => 'github',
+                    'uri' => 'dolthub/doltlite',
+                    'asset-pattern' => '/^doltlite-lib-.*\.zip$/',
+                ]],
+            ]),
+            'dolthub/doltlite',
+            'v0.51.16',
+            self::DOLTLITE_ASSETS,
+            $os,
+            $arch,
+            Libc::Gnu,
+        );
+
+        Assert::same($result->file->getFilename(), $expected);
     }
 
     #[BeforeTest]

@@ -62,7 +62,7 @@ enum OperatingSystem: string implements Factoriable
     public static function tryFromString(string $name): ?self
     {
         return match (\strtolower($name)) {
-            'windows', 'win32', 'win64' => self::Windows,
+            'windows', 'win', 'win32', 'win64' => self::Windows,
             'bsd', 'freebsd' => self::BSD,
             'darwin', 'macos', 'osx' => self::Darwin,
             'android' => self::Android,
@@ -80,7 +80,7 @@ enum OperatingSystem: string implements Factoriable
         }
 
         if (\preg_match(
-            '/(?:\b|_)(windows|linux|darwin|macos|osx|alpine|bsd|freebsd|win32|win64)(?:\b|_)/i',
+            '/(?:\b|_)(windows|linux|darwin|macos|osx|alpine|bsd|freebsd|win|win32|win64)(?:\b|_)/i',
             $name,
             $matches,
         ) === 1) {

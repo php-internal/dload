@@ -31,6 +31,8 @@ final class AssetNameTest
         yield 'microarchitecture level' => ['tool_1.0.0_linux_amd64_v3.tar.gz', ['tool']];
         yield 'osx and aarch_64' => ['protoc-36.2-osx-aarch_64.zip', ['protoc']];
         yield 'universal binary' => ['protoc-36.2-osx-universal_binary.zip', ['protoc']];
+        yield 'win' => ['doltlite-lib-win-x64-0.51.16.zip', ['doltlite', 'lib']];
+        yield 'win inside a word' => ['winget-cli-linux-x64.tar.gz', ['winget', 'cli']];
     }
 
     public static function provideUniversal(): iterable
