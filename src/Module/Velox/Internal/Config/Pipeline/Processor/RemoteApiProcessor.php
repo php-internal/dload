@@ -24,6 +24,7 @@ final class RemoteApiProcessor implements ConfigProcessor
         private readonly ApiClient $apiClient,
     ) {}
 
+    #[\Override]
     public function process(ConfigContext $context, callable $next): ConfigContext
     {
         if ($context->action->plugins === []) {

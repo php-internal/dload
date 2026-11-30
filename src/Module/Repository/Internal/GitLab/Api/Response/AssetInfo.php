@@ -30,7 +30,7 @@ final class AssetInfo
      *     name: non-empty-string,
      *     url: non-empty-string,
      *     direct_asset_url?: non-empty-string,
-     *     link_type: non-empty-string,
+     *     link_type?: non-empty-string,
      * } $data
      */
     public static function fromApiResponse(array $data): self

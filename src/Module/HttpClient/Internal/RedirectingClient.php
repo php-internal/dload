@@ -37,6 +37,7 @@ final class RedirectingClient implements ClientInterface
         private readonly int $maxRedirects = 20,
     ) {}
 
+    #[\Override]
     public function sendRequest(RequestInterface $request): ResponseInterface
     {
         $origin = self::origin($request->getUri());

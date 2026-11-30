@@ -66,6 +66,7 @@ final class Get extends Base
     /**
      * Configures command arguments and options.
      */
+    #[\Override]
     public function configure(): void
     {
         parent::configure();
@@ -101,6 +102,7 @@ final class Get extends Base
      *
      * @throws \RuntimeException When no software is specified to download, unless `--quiet` is set
      */
+    #[\Override]
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         parent::execute($input, $output);
@@ -128,7 +130,7 @@ final class Get extends Base
 
         /** @var DLoad $dload */
         $dload = $container->get(DLoad::class);
-        $forceDownload = (bool) $input->getOption('force');
+        $forceDownload = $input->getOption('force');
 
         /** @var list<array{non-empty-string, \Throwable}> $failures */
         $failures = [];
@@ -197,8 +199,8 @@ final class Get extends Base
 
         /** @var list<non-empty-string> $names */
         $names = \array_values(\array_filter(
-            (array) $input->getArgument(self::ARG_SOFTWARE),
-            static fn(mixed $name): bool => \is_string($name) && $name !== '',
+            $input->getArgument(self::ARG_SOFTWARE),
+            static fn(string $name): bool => $name !== '',
         ));
 
         return \array_map(

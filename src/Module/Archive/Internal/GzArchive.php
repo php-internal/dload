@@ -19,6 +19,7 @@ final class GzArchive extends Archive
     /**
      * @return \Generator<non-empty-string, \SplFileInfo, \SplFileInfo|null, void>
      */
+    #[\Override]
     public function extract(): \Generator
     {
         $sourcePath = $this->asset->getRealPath() ?: $this->asset->getPathname();
@@ -63,6 +64,7 @@ final class GzArchive extends Archive
         }
     }
 
+    #[\Override]
     public function entries(): array
     {
         // The single decompressed file name — derived without touching the gzip stream.

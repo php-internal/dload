@@ -36,6 +36,7 @@ final class NullArchive extends Archive
      * @return \Generator<non-empty-string, \SplFileInfo, \SplFileInfo|null, void>
      * @throws ArchiveException
      */
+    #[\Override]
     public function extract(): \Generator
     {
         $this->file->isReadable() or throw new ArchiveException(
@@ -53,6 +54,7 @@ final class NullArchive extends Archive
         }
     }
 
+    #[\Override]
     public function entries(): array
     {
         $name = $this->file->getFilename();

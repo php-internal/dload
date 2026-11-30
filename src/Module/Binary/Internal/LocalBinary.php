@@ -32,6 +32,7 @@ final class LocalBinary extends AbstractBinary
         parent::__construct($name, $config, $executor);
     }
 
+    #[\Override]
     public function getPath(): Path
     {
         return $this->path;

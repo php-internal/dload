@@ -46,6 +46,7 @@ final readonly class ArchiveStep implements InstallStep
     /**
      * @throws NothingExtracted When the archive turned out to be empty or nothing matched the filters
      */
+    #[\Override]
     public function install(Installation $installation, callable $next): DloadResult
     {
         if ($installation->type !== Type::Archive) {

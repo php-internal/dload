@@ -45,6 +45,7 @@ final readonly class Origin implements \Stringable
         return $this->kind === $other->kind && $this->package === $other->package;
     }
 
+    #[\Override]
     public function __toString(): string
     {
         return match ($this->kind) {

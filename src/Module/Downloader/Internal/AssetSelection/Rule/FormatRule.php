@@ -22,6 +22,7 @@ final class FormatRule implements AssetRule
         private readonly ArchiveFactory $archiveFactory,
     ) {}
 
+    #[\Override]
     public function select(Selection $selection, callable $next): Selection
     {
         $extensions = match ($selection->type) {

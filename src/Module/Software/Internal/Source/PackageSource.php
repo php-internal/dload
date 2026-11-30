@@ -24,6 +24,7 @@ final class PackageSource implements SoftwareSource
         private readonly ComposerPackages $packages,
     ) {}
 
+    #[\Override]
     public function collect(SoftwareCollection $collection, callable $next): SoftwareCollection
     {
         if ($this->registry->fromPackages) {

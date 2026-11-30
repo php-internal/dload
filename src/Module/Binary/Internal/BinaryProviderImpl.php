@@ -23,6 +23,7 @@ final class BinaryProviderImpl implements BinaryProvider
         private readonly BinaryExecutor $executor,
     ) {}
 
+    #[\Override]
     public function getLocalBinary(Path|string $destinationPath, BinaryConfig $config, ?string $name = null): ?Binary
     {
         if (!FS::isFileName($config->name)) {
@@ -44,6 +45,7 @@ final class BinaryProviderImpl implements BinaryProvider
         return $binary->exists() ? $binary : null;
     }
 
+    #[\Override]
     public function getGlobalBinary(BinaryConfig $config, ?string $name = null): ?Binary
     {
         $name ??= $config->name;

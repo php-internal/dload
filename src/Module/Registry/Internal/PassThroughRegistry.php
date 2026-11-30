@@ -19,6 +19,7 @@ use Internal\DLoad\Module\Registry\VersionRegistry;
  */
 final class PassThroughRegistry implements VersionRegistry
 {
+    #[\Override]
     public function releases(RepositoryId $id, ReleaseSource $source): \Generator
     {
         foreach ($source->pages() as $page) {
@@ -26,11 +27,13 @@ final class PassThroughRegistry implements VersionRegistry
         }
     }
 
+    #[\Override]
     public function attach(RepositoryId $id, string $software): void
     {
         // Nothing to record
     }
 
+    #[\Override]
     public function forget(RepositoryId $id, string $tag): void
     {
         // Nothing is stored

@@ -37,7 +37,7 @@ final class ReleasesCollection extends Collection
      * Filters releases to those that satisfy the given version constraint.
      *
      * @param Constraint $constraint Version constraint
-     * @return $this New filtered collection
+     * @return static New filtered collection
      */
     public function satisfies(Constraint $constraint): self
     {
@@ -48,7 +48,7 @@ final class ReleasesCollection extends Collection
      * Filters releases to those that do not satisfy the given version constraint.
      *
      * @param Constraint $constraint Version constraint
-     * @return $this New filtered collection
+     * @return static New filtered collection
      */
     public function notSatisfies(Constraint $constraint): self
     {
@@ -58,7 +58,7 @@ final class ReleasesCollection extends Collection
     /**
      * Filters releases to those that have at least one asset.
      *
-     * @return $this New filtered collection
+     * @return static New filtered collection
      */
     public function withAssets(): self
     {
@@ -71,7 +71,7 @@ final class ReleasesCollection extends Collection
     /**
      * Sorts releases by version in descending order (newest first) and maintain index association.
      *
-     * @return $this New sorted collection
+     * @return static New sorted collection
      */
     public function sortByVersion(): self
     {
@@ -88,7 +88,7 @@ final class ReleasesCollection extends Collection
     /**
      * Filters releases to only include stable versions.
      *
-     * @return $this New filtered collection
+     * @return static New filtered collection
      */
     public function stable(): self
     {
@@ -99,7 +99,7 @@ final class ReleasesCollection extends Collection
      * Filters releases to include only those matching the exact stability level.
      *
      * @param Stability $stability Required stability level
-     * @return $this New filtered collection
+     * @return static New filtered collection
      */
     public function stability(Stability $stability): self
     {
@@ -110,7 +110,7 @@ final class ReleasesCollection extends Collection
      * Filters releases to include those with at least the specified minimum stability.
      *
      * @param Stability $stability Minimum stability level
-     * @return $this New filtered collection
+     * @return static New filtered collection
      */
     public function minimumStability(Stability $stability): self
     {

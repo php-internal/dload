@@ -23,6 +23,7 @@ final class GitHubTokenProcessor implements ConfigProcessor
         private readonly GitHub $gitHub,
     ) {}
 
+    #[\Override]
     public function process(ConfigContext $context, callable $next): ConfigContext
     {
         if ($this->gitHub->token === null) {

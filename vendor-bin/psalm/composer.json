@@ -1,0 +1,11 @@
+{
+    "require": {
+        "llm/skills": "^1.21",
+        "vimeo/psalm": "^6.10 || ^7"
+    },
+    "config": {
+        "allow-plugins": {
+            "llm/skills": true
+        }
+    }
+}

@@ -21,6 +21,7 @@ use Internal\Path;
  */
 final class LocalFileProcessor implements ConfigProcessor
 {
+    #[\Override]
     public function process(ConfigContext $context, callable $next): ConfigContext
     {
         if ($context->action->configFile === null) {

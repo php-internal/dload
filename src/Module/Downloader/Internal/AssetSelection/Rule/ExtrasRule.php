@@ -20,6 +20,7 @@ use Internal\DLoad\Module\Downloader\Internal\AssetSelection\Selection;
  */
 final class ExtrasRule implements AssetRule
 {
+    #[\Override]
     public function select(Selection $selection, callable $next): Selection
     {
         return $next($selection->rank('extras', static fn(Candidate $candidate): int => \count($candidate->name->extras)));

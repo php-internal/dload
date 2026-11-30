@@ -57,6 +57,7 @@ final class StoredVersionRegistry implements VersionRegistry
         $this->clock = $clock ?? static fn(): int => \time();
     }
 
+    #[\Override]
     public function releases(RepositoryId $id, ReleaseSource $source): \Generator
     {
         $record = $this->storage->load($id) ?? RepositoryRecord::empty($id);
@@ -81,6 +82,7 @@ final class StoredVersionRegistry implements VersionRegistry
         yield from $this->extend($record, $source, $seen);
     }
 
+    #[\Override]
     public function attach(RepositoryId $id, string $software): void
     {
         $record = $this->storage->load($id) ?? RepositoryRecord::empty($id);
@@ -89,6 +91,7 @@ final class StoredVersionRegistry implements VersionRegistry
         $updated === $record or $this->persist($updated);
     }
 
+    #[\Override]
     public function forget(RepositoryId $id, string $tag): void
     {
         $record = $this->storage->load($id);

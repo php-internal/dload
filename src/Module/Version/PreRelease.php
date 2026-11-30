@@ -62,7 +62,10 @@ final class PreRelease implements \Stringable
         // Longer keywords first, so `preview` is not read as `pre` followed by garbage
         \usort($keywords, static fn(string $a, string $b): int => \strlen($b) <=> \strlen($a));
 
-        return \implode('|', \array_map(static fn(string $keyword): string => \preg_quote($keyword, '/'), $keywords));
+        /** @var non-empty-string $pattern The keywords include `a` and `b`, so it is never empty */
+        $pattern = \implode('|', \array_map(static fn(string $keyword): string => \preg_quote($keyword, '/'), $keywords));
+
+        return $pattern;
     }
 
     /**
@@ -90,6 +93,7 @@ final class PreRelease implements \Stringable
         return $this->compare($other) === 0;
     }
 
+    #[\Override]
     public function __toString(): string
     {
         return $this->number === 0 ? $this->stability->value : $this->stability->value . '.' . $this->number;

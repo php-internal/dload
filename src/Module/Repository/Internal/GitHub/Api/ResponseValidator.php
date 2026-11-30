@@ -16,22 +16,26 @@ use Internal\DLoad\Module\Repository\Internal\ResponseValidator as BaseValidator
  */
 final class ResponseValidator extends BaseValidator
 {
+    #[\Override]
     protected function providerName(): string
     {
         return 'GitHub';
     }
 
+    #[\Override]
     protected function defaultTokenEnvVariable(): string
     {
         return 'GITHUB_TOKEN';
     }
 
+    #[\Override]
     protected function isAssetUri(string $uri): bool
     {
         // Assets are served from github.com (and its CDN), the API lives on api.github.com
         return \str_contains($uri, '/releases/download/');
     }
 
+    #[\Override]
     protected function repositoryFromUri(string $uri): ?string
     {
         // API calls: https://api.github.com/repos/owner/repo/releases
@@ -52,16 +56,19 @@ final class ResponseValidator extends BaseValidator
         return null;
     }
 
+    #[\Override]
     protected function anonymousRateLimit(): ?int
     {
         return 60;
     }
 
+    #[\Override]
     protected function authenticatedRateLimit(): ?int
     {
         return 5000;
     }
 
+    #[\Override]
     protected function instantiateRateLimitException(
         string $message,
         ?string $repository,

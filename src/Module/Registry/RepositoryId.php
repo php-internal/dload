@@ -58,6 +58,7 @@ final class RepositoryId implements \Stringable
     /**
      * @return non-empty-string
      */
+    #[\Override]
     public function __toString(): string
     {
         return $this->type . ($this->server === null ? '' : '@' . $this->server) . ':' . $this->uri;

@@ -207,6 +207,7 @@ final class Constraint implements \Stringable
     /**
      * @return non-empty-string
      */
+    #[\Override]
     public function __toString(): string
     {
         return $this->origin;

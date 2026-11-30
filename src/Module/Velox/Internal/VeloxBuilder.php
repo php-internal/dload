@@ -43,6 +43,7 @@ final class VeloxBuilder implements Builder
         private readonly ConfigBuilder $configBuilder,
     ) {}
 
+    #[\Override]
     public function build(VeloxAction $config, \Closure $onProgress): Task
     {
         $handler = function () use ($config, $onProgress): PromiseInterface {
