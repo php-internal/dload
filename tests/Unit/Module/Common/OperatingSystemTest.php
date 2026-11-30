@@ -27,6 +27,10 @@ class OperatingSystemTest
         yield ['tool-aarch64-linux-android.tar.gz', OperatingSystem::Android];
         yield ['protoc-36.2-osx-aarch_64.zip', OperatingSystem::Darwin];
         yield ['protoc-36.2-osx-universal_binary.zip', OperatingSystem::Darwin];
+        yield ['doltlite-lib-win-x64-0.51.16.zip', OperatingSystem::Windows];
+        yield ['tool_win_amd64.zip', OperatingSystem::Windows];
+        yield ['winget-cli-linux-x64.tar.gz', OperatingSystem::Linux];
+        yield ['wintool-x64.zip', null];
     }
 
     public static function provideHosts(): iterable
@@ -60,6 +64,12 @@ class OperatingSystemTest
     public function osxIsReadAsDarwin(): void
     {
         Assert::same(OperatingSystem::tryFromString('osx'), OperatingSystem::Darwin);
+    }
+
+    #[Test]
+    public function winIsReadAsWindows(): void
+    {
+        Assert::same(OperatingSystem::tryFromString('win'), OperatingSystem::Windows);
     }
 
     #[Test]

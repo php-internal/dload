@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Internal\DLoad\Tests\Integration\Module\Registry;
 
+use Internal\Container\Container;
 use Internal\DLoad\Bootstrap;
+use Internal\DLoad\Module\Common\FileSystem\FS;
 use Internal\DLoad\Module\Config\Schema\Embed\Repository as RepositoryConfig;
 use Internal\DLoad\Module\Registry\Internal\PassThroughRegistry;
 use Internal\DLoad\Module\Registry\Internal\StoredVersionRegistry;
@@ -15,8 +17,6 @@ use Internal\DLoad\Module\Registry\VersionRegistry;
 use Internal\DLoad\Module\Repository\Internal\GitHub\GitHubRepository;
 use Internal\DLoad\Module\Repository\Internal\GitLab\GitLabRepository;
 use Internal\DLoad\Module\Repository\RepositoryProvider;
-use Internal\DLoad\Module\Common\FileSystem\FS;
-use Internal\Container\Container;
 use Internal\Path;
 use Testo\Assert;
 use Testo\Codecov\Covers;

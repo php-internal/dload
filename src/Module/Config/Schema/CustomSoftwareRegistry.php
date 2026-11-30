@@ -25,8 +25,8 @@ final class CustomSoftwareRegistry
     public bool $fromPackages = true;
 
     /**
-     * @var \Internal\DLoad\Module\Config\Schema\Embed\Software[] $software Custom software definitions from the configuration
+     * @var Embed\Software[] $software Custom software definitions from the configuration
      */
-    #[XPathEmbedList('/dload/registry/software', \Internal\DLoad\Module\Config\Schema\Embed\Software::class)]
+    #[XPathEmbedList('/dload/registry/software', Embed\Software::class)]
     public array $software = [];
 }

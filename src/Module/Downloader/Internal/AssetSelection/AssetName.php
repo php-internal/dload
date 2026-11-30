@@ -22,7 +22,7 @@ final class AssetName
     /**
      * Platform tokens: OS, architecture, libc and the vendor part of target triples.
      */
-    private const PLATFORM = '/(?<![a-z0-9])(?:x86[_-]64|amd64|arm64|aarch[_-]?64|x64|win64|win32|windows|linux|darwin|macos|osx|apple|alpine|android|bsd|freebsd|unknown|pc|musl(?:eabi(?:hf)?)?|gnu(?:eabi(?:hf)?)?|glibc)(?![a-z0-9])/';
+    private const PLATFORM = '/(?<![a-z0-9])(?:x86[_-]64|amd64|arm64|aarch[_-]?64|x64|win64|win32|win|windows|linux|darwin|macos|osx|apple|alpine|android|bsd|freebsd|unknown|pc|musl(?:eabi(?:hf)?)?|gnu(?:eabi(?:hf)?)?|glibc)(?![a-z0-9])/';
 
     /**
      * macOS build for every Mac architecture, like `darwin-universal`, `osx-universal_binary` or `macOS_all`.

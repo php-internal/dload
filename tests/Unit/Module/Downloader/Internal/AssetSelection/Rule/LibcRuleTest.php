@@ -6,8 +6,8 @@ namespace Internal\DLoad\Tests\Unit\Module\Downloader\Internal\AssetSelection\Ru
 
 use Internal\DLoad\Module\Common\Libc;
 use Internal\DLoad\Module\Downloader\Internal\AssetSelection\Rule\LibcRule;
-use Internal\DLoad\Tests\Unit\Module\Downloader\Internal\AssetSelection\Stub\RuleRunner;
 use Internal\DLoad\Tests\Unit\Module\Downloader\Internal\AssetSelection\Stub\LibcContainer;
+use Internal\DLoad\Tests\Unit\Module\Downloader\Internal\AssetSelection\Stub\RuleRunner;
 use Testo\Assert;
 use Testo\Codecov\Covers;
 use Testo\Test;

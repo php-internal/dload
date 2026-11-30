@@ -5,12 +5,12 @@ declare(strict_types=1);
 namespace Internal\DLoad\Module\Software;
 
 use Internal\Container\ObjectContainer;
+use Internal\DLoad\Module\Common\FileSystem\FS;
 use Internal\DLoad\Module\Common\Internal\Injection\ConfigInflector;
 use Internal\DLoad\Module\Config\Schema\CustomSoftwareRegistry;
 use Internal\DLoad\Module\Config\Schema\Embed\File;
 use Internal\DLoad\Module\Config\Schema\Embed\Repository;
 use Internal\DLoad\Module\Config\Schema\Embed\Software;
-use Internal\DLoad\Module\Common\FileSystem\FS;
 use Internal\DLoad\Service\Logger;
 use Internal\Path;
 
