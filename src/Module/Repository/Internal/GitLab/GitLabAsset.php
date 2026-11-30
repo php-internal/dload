@@ -9,9 +9,9 @@ use Internal\DLoad\Module\Common\Architecture;
 use Internal\DLoad\Module\Common\OperatingSystem;
 use Internal\DLoad\Module\HttpClient\StreamReader;
 use Internal\DLoad\Module\Registry\Record\AssetRecord;
+use Internal\DLoad\Module\Repository\Exception\RepositoryException;
 use Internal\DLoad\Module\Repository\Internal\Asset;
 use Internal\DLoad\Module\Repository\Internal\GitLab\Api\RepositoryApi;
-use Internal\DLoad\Module\Repository\Exception\RepositoryException;
 
 /**
  * GitLab Asset class representing a downloadable asset from a GitLab release.
