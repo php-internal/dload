@@ -11,6 +11,7 @@
     "timeout": 10,
     "logs": {
         "text": "runtime/infection.log",
+        "html": "runtime/infection.html",
         "github": true,
         "stryker": {
             "badge": "1.x"

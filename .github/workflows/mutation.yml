@@ -47,3 +47,13 @@ jobs:
         run: composer infect:ci
         env:
           STRYKER_DASHBOARD_API_KEY: ${{ github.event_name == 'push' && secrets.STRYKER_DASHBOARD_API_KEY || '' }}
+
+      # The Stryker dashboard rejects the full report for this package (HTTP 413) and keeps only the score,
+      # so the browsable report travels as a run artifact. Uploaded on failure too: that is when it is needed.
+      - name: 📤 Upload the HTML report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: infection-report
+          path: runtime/infection.html
+          if-no-files-found: ignore
