@@ -88,7 +88,7 @@ Con DLoad puedes:
 ### Instalación
 
 ```bash
-composer require internal/dload -W
+composer require internal/dload
 ```
 
 [![PHP](https://img.shields.io/packagist/php-v/internal/dload.svg?style=flat-square&logo=php)](https://packagist.org/packages/internal/dload)
@@ -101,7 +101,7 @@ composer require internal/dload -W
 1. **Instala DLoad usando Composer**:
 
     ```bash
-    composer require internal/dload -W
+    composer require internal/dload
     ```
 
 También puedes descargar la versión más reciente desde [GitHub releases](https://github.com/php-internal/dload/releases).
@@ -741,7 +741,7 @@ composer install
 ```bash
 # Empezar un nuevo proyecto con DLoad
 composer init
-composer require internal/dload -W
+composer require internal/dload
 ./vendor/bin/dload init
 ./vendor/bin/dload get
 ```
