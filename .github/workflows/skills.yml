@@ -1,0 +1,52 @@
+---
+
+name: 🧠 Skills
+
+on:  # yamllint disable-line rule:truthy
+  pull_request:
+    paths:
+      - 'skills/**'
+      - 'skills.json'
+      - 'composer.json'
+      - '.github/workflows/skills.yml'
+  push:
+    branches: [1.x]
+    paths:
+      - 'skills/**'
+      - 'skills.json'
+      - 'composer.json'
+      - '.github/workflows/skills.yml'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    timeout-minutes: 4
+    runs-on: ubuntu-latest
+    name: Validate skills
+    steps:
+      - name: 📦 Check out the codebase
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: 🛠️ Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.5"
+          coverage: none
+
+      - name: 📥 Install dependencies with composer
+        uses: ramsey/composer-install@v4
+        with:
+          dependency-versions: highest
+
+      # Fails on errors only; warnings are reported without failing the run.
+      # `--fetch` also checks the remote sources skills.json declares.
+      - name: 🧠 Validate skills
+        run: composer skills:validate --fetch --ansi
