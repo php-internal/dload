@@ -27,21 +27,25 @@ abstract class AbstractBinary implements Binary
         protected readonly BinaryExecutor $executor,
     ) {}
 
+    #[\Override]
     public function getName(): string
     {
         return $this->name;
     }
 
+    #[\Override]
     public function execute(string ...$args): array
     {
         return $this->executor->execute($this->getPath(), ...$args);
     }
 
+    #[\Override]
     public function exists(): bool
     {
         return $this->getPath()->exists();
     }
 
+    #[\Override]
     public function getSize(): ?int
     {
         if (!$this->exists()) {
@@ -52,6 +56,7 @@ abstract class AbstractBinary implements Binary
         return $size === false ? null : $size;
     }
 
+    #[\Override]
     public function getMTime(): ?\DateTimeImmutable
     {
         if (!$this->exists()) {
@@ -70,6 +75,7 @@ abstract class AbstractBinary implements Binary
         }
     }
 
+    #[\Override]
     public function getVersion(): ?BinaryVersion
     {
         if ($this->versionOutput !== null) {
@@ -89,6 +95,7 @@ abstract class AbstractBinary implements Binary
         }
     }
 
+    #[\Override]
     public function getVersionString(): ?string
     {
         // The whole version as printed, with its pre-release and build metadata
@@ -96,5 +103,6 @@ abstract class AbstractBinary implements Binary
         return $version === '' ? null : $version;
     }
 
+    #[\Override]
     abstract public function getPath(): Path;
 }

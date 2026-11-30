@@ -19,6 +19,7 @@ use Internal\DLoad\Module\Velox\Internal\Config\Pipeline\TomlData;
  */
 final class BaseTemplateProcessor implements ConfigProcessor
 {
+    #[\Override]
     public function process(ConfigContext $context, callable $next): ConfigContext
     {
         $baseTemplate = new TomlData([

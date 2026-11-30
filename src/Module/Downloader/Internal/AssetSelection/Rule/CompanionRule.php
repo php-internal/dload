@@ -21,6 +21,7 @@ final class CompanionRule implements AssetRule
 {
     private const PATTERN = '/(?:\.(?:sha\d*(?:sum)?|md5|asc|sig|minisig|pem|crt|sbom(?:\.json)?|spdx(?:\.json)?|intoto\.jsonl)|(?:^|[-_.])(?:sha\d+sums?|checksums?)(?:\.txt)?)$/i';
 
+    #[\Override]
     public function select(Selection $selection, callable $next): Selection
     {
         return $next($selection->remove(

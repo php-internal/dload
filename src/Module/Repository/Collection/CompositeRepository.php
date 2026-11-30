@@ -42,11 +42,13 @@ final class CompositeRepository implements Repository
     /**
      * @return non-empty-string
      */
+    #[\Override]
     public function getName(): string
     {
         return 'unknown/unknown';
     }
 
+    #[\Override]
     public function getId(): RepositoryId
     {
         return new RepositoryId('composite', $this->getName());
@@ -57,6 +59,7 @@ final class CompositeRepository implements Repository
      *
      * @return ReleasesCollection Combined collection of releases
      */
+    #[\Override]
     public function getReleases(): ReleasesCollection
     {
         return ReleasesCollection::create(function () {

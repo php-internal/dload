@@ -61,7 +61,7 @@ final class Task
      */
     public function getId(): string
     {
-        return \sprintf('%s-%s', $this->name, \spl_object_hash($this));
+        return \sprintf('%s-%s', $this->name, \spl_object_id($this));
     }
 
     /**

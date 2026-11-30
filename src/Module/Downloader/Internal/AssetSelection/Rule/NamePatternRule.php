@@ -16,6 +16,7 @@ use Internal\DLoad\Module\Downloader\Internal\AssetSelection\Selection;
  */
 final class NamePatternRule implements AssetRule
 {
+    #[\Override]
     public function select(Selection $selection, callable $next): Selection
     {
         $pattern = $selection->assetPattern;

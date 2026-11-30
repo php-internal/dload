@@ -40,6 +40,7 @@ final class PagedReleaseSource implements ReleaseSource
     /**
      * @throws RepositoryException
      */
+    #[\Override]
     public function pages(int $offset = 0): \Generator
     {
         $number = $this->pageOf($offset);

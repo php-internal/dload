@@ -59,6 +59,7 @@ final class GitHubRepository implements Repository, Destroyable
      * asks the API only for what it does not know yet. Pages are loaded only when needed during
      * iteration or filtering.
      */
+    #[\Override]
     public function getReleases(): ReleasesCollection
     {
         if ($this->releases !== null) {
@@ -129,16 +130,19 @@ final class GitHubRepository implements Repository, Destroyable
         return $this->releases;
     }
 
+    #[\Override]
     public function getName(): string
     {
         return $this->name;
     }
 
+    #[\Override]
     public function getId(): RepositoryId
     {
         return new RepositoryId(self::TYPE, $this->name, $this->server);
     }
 
+    #[\Override]
     public function destroy(): void
     {
         // Only what was loaded is released: iterating the collection would request the remaining pages

@@ -22,6 +22,7 @@ final readonly class PlainFileStep implements InstallStep
         private Logger $logger,
     ) {}
 
+    #[\Override]
     public function install(Installation $installation, callable $next): DloadResult
     {
         if ($installation->software->files !== [] || $installation->software->binary !== null) {

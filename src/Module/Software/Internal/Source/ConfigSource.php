@@ -23,6 +23,7 @@ final class ConfigSource implements SoftwareSource
         private readonly CustomSoftwareRegistry $registry,
     ) {}
 
+    #[\Override]
     public function collect(SoftwareCollection $collection, callable $next): SoftwareCollection
     {
         $collection = $collection->with(Origin::config(), ...$this->registry->software);

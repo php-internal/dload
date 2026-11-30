@@ -149,6 +149,7 @@ class Version implements \Stringable
         return \count($parts) <=> \count($otherParts);
     }
 
+    #[\Override]
     public function __toString(): string
     {
         return $this->string;

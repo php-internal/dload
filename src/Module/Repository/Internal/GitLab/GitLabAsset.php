@@ -57,6 +57,7 @@ final class GitLabAsset extends Asset implements Destroyable
      * @return \Generator<int, non-empty-string, mixed, void>
      * @throws RepositoryException
      */
+    #[\Override]
     public function download(?\Closure $progress = null): \Generator
     {
         $response = $this->api->downloadArtifact($this->release->getRepository()->getName(), $this->release->getTag(), $this->getName());
@@ -64,6 +65,7 @@ final class GitLabAsset extends Asset implements Destroyable
         yield from StreamReader::chunks($response->getBody(), $progress);
     }
 
+    #[\Override]
     public function destroy(): void
     {
         unset($this->release);

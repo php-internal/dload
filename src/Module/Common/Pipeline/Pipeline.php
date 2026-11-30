@@ -86,7 +86,7 @@ final class Pipeline
      * @param TInput $input Input value for the first interceptor.
      *
      * @return TOutput
-     * @psalm-suppress ImpureFunctionCall, MixedReturnStatement
+     * @psalm-suppress ImpureFunctionCall, ImpureMethodCall, MixedReturnStatement
      */
     public function __invoke(object $input): mixed
     {

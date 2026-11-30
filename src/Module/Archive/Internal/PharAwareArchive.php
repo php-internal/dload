@@ -48,6 +48,7 @@ abstract class PharAwareArchive extends Archive
         parent::__construct($asset);
     }
 
+    #[\Override]
     public function extract(): \Generator
     {
         $archive = $this->open($this->asset);
@@ -57,7 +58,7 @@ abstract class PharAwareArchive extends Archive
 
         $iterator = new \RecursiveIteratorIterator($archive);
 
-        /** @var \PharFileInfo $file */
+        /** @var \SplFileInfo $file */
         foreach ($iterator as $file) {
             // Path of the entry relative to the archive root, using forward slashes.
             $relativePath = \str_replace('\\', '/', $iterator->getSubPathname());
@@ -76,6 +77,7 @@ abstract class PharAwareArchive extends Archive
         }
     }
 
+    #[\Override]
     public function entries(): array
     {
         $archive = $this->open($this->asset);

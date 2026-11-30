@@ -27,6 +27,7 @@ final class OfficialSource implements SoftwareSource
         private readonly string $file = Info::ROOT_DIR . '/resources/software.json',
     ) {}
 
+    #[\Override]
     public function collect(SoftwareCollection $collection, callable $next): SoftwareCollection
     {
         $json = (array) \json_decode(

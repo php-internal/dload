@@ -42,6 +42,7 @@ final class CacheClear extends Base
     private const ARG_SOFTWARE = 'software';
     private const OPTION_FORCE = 'force';
 
+    #[\Override]
     public function configure(): void
     {
         parent::configure();
@@ -58,6 +59,7 @@ final class CacheClear extends Base
         );
     }
 
+    #[\Override]
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         parent::execute($input, $output);
@@ -66,8 +68,8 @@ final class CacheClear extends Base
 
         /** @var list<non-empty-string> $software */
         $software = \array_values(\array_filter(
-            (array) $input->getArgument(self::ARG_SOFTWARE),
-            static fn(mixed $name): bool => \is_string($name) && $name !== '',
+            $input->getArgument(self::ARG_SOFTWARE),
+            static fn(string $name): bool => $name !== '',
         ));
 
         if ($software === []) {
@@ -100,7 +102,7 @@ final class CacheClear extends Base
      */
     private function confirmed(InputInterface $input, OutputInterface $output): bool
     {
-        if ((bool) $input->getOption(self::OPTION_FORCE) || !$input->isInteractive()) {
+        if ($input->getOption(self::OPTION_FORCE) || !$input->isInteractive()) {
             return true;
         }
 

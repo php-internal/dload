@@ -173,6 +173,7 @@ final class Downloader
             });
         };
 
+        /** @psalm-suppress InvalidArgument Psalm does not follow `goto start`, so it sees the coroutine end without a result */
         return new DownloadTask(
             software: $software,
             onProgress: $onProgress,

@@ -51,6 +51,7 @@ final class Init extends Base
     /**
      * Configures command options.
      */
+    #[\Override]
     public function configure(): void
     {
         parent::configure();
@@ -73,6 +74,7 @@ final class Init extends Base
      *
      * @return int Command result code
      */
+    #[\Override]
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         parent::execute($input, $output);
@@ -293,7 +295,7 @@ final class Init extends Base
      * @param InputInterface $input Command input
      * @param OutputInterface $output Command output
      * @param StyleInterface $style Console style helper
-     * @param array<non-empty-string, Software> $availableSoftware Available software options
+     * @param array<array-key, Software> $availableSoftware Available software options; PHP turns a numeric id key into an int
      *
      * @return list<DownloadConfig> Selected download actions
      */

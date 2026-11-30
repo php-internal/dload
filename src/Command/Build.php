@@ -46,6 +46,7 @@ use function React\Promise\all;
 )]
 final class Build extends Base
 {
+    #[\Override]
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         parent::execute($input, $output);

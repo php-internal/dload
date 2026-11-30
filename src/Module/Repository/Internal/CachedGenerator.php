@@ -43,6 +43,7 @@ final class CachedGenerator implements \IteratorAggregate
      *
      * @return \Traversable<array-key, T>
      */
+    #[\Override]
     public function getIterator(): \Traversable
     {
         $index = 0;

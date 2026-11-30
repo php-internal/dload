@@ -2,41 +2,24 @@
 
 on:  # yamllint disable-line rule:truthy
   pull_request:
-    paths:
-      - 'src/**'
-      - 'bin/dload'
-      - 'vendor-bin/**'
-      - 'psalm*'
-      - 'composer.*'
   push:
-    paths:
-      - 'src/**'
-      - 'bin/dload'
-      - 'vendor-bin/**'
-      - 'psalm*'
-      - 'composer.*'
+    branches:
+      - 1.x
 
 name: 🔍 Static analysis
 
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   psalm:
-    timeout-minutes: 4
-    runs-on: ${{ matrix.os }}
-    concurrency:
-      cancel-in-progress: true
-      group: psalm-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-    strategy:
-      fail-fast: true
-      matrix:
-        os:
-          - ubuntu-latest
-        php-version:
-          - '8.2'
-        dependencies:
-          - locked
+    name: Psalm
+    timeout-minutes: 10
+    runs-on: ubuntu-latest
     steps:
       - name: 📦 Check out the codebase
         uses: actions/checkout@v7
@@ -46,7 +29,8 @@ jobs:
       - name: 🛠️ Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: ${{ matrix.php-version }}
+          # Runtime only: the analysis target comes from `require.php` in composer.json.
+          php-version: '8.4'
           ini-values: error_reporting=E_ALL
           coverage: none
 
@@ -56,20 +40,23 @@ jobs:
       - name: 🤖 Validate composer.json and composer.lock
         run: composer validate --ansi --strict
 
+      # An application: analyse the dependency set the lock file pins.
       - name: 📥 Install dependencies with composer
         uses: ramsey/composer-install@v3
         with:
-          dependency-versions: ${{ matrix.dependencies }}
+          dependency-versions: locked
+
+      # Psalm lives in its own vendor-bin/psalm namespace, which the root install skips.
+      - name: 📥 Install Psalm
+        run: composer bin psalm install --no-interaction --no-progress
 
       - name: 🔍 Run static analysis using vimeo/psalm
         run: composer psalm:ci
 
   structarmed:
+    name: StructArmed
     timeout-minutes: 4
     runs-on: ubuntu-latest
-    concurrency:
-      cancel-in-progress: true
-      group: structarmed-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
     steps:
       - name: 📦 Check out the codebase
         uses: actions/checkout@v7

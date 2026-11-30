@@ -183,6 +183,7 @@ final class Server implements \Stringable
         return $this->url() === $other->url();
     }
 
+    #[\Override]
     public function __toString(): string
     {
         return $this->url();

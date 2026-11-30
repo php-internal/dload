@@ -58,6 +58,7 @@ final class GitHubAsset extends Asset implements Destroyable
      * @return \Generator<int, non-empty-string, mixed, void>
      * @throws RepositoryException
      */
+    #[\Override]
     public function download(?\Closure $progress = null): \Generator
     {
         $response = $this->api->request(Method::Get, $this->getUri());
@@ -65,6 +66,7 @@ final class GitHubAsset extends Asset implements Destroyable
         yield from StreamReader::chunks($response->getBody(), $progress);
     }
 
+    #[\Override]
     public function destroy(): void
     {
         unset($this->release);

@@ -23,6 +23,7 @@ final class OperatingSystemRule implements AssetRule
         private readonly OperatingSystem $operatingSystem,
     ) {}
 
+    #[\Override]
     public function select(Selection $selection, callable $next): Selection
     {
         $selection->strict and $selection = $selection->remove(

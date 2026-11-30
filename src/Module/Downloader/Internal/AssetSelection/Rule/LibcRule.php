@@ -26,6 +26,7 @@ final class LibcRule implements AssetRule
         private readonly ContainerInterface $container,
     ) {}
 
+    #[\Override]
     public function select(Selection $selection, callable $next): Selection
     {
         $libcs = [];

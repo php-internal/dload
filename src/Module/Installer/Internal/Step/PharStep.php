@@ -22,6 +22,7 @@ final readonly class PharStep implements InstallStep
         private Logger $logger,
     ) {}
 
+    #[\Override]
     public function install(Installation $installation, callable $next): DloadResult
     {
         if ($installation->type !== Type::Phar) {

@@ -21,6 +21,7 @@ final class ArchiveRule implements AssetRule
         private readonly ArchiveFactory $archiveFactory,
     ) {}
 
+    #[\Override]
     public function select(Selection $selection, callable $next): Selection
     {
         $extensions = $this->archiveFactory->getSupportedExtensions();

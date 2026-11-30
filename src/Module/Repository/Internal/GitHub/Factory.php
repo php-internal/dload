@@ -43,11 +43,13 @@ final class Factory implements RepositoryFactory
         private readonly ServerTokens $tokens,
     ) {}
 
+    #[\Override]
     public function supports(RepositoryConfig $config): bool
     {
         return \strtolower($config->type) === 'github';
     }
 
+    #[\Override]
     public function create(RepositoryConfig $config): GitHubRepository
     {
         $location = RepositoryLocation::fromUri($config->uri, self::PUBLIC_SERVER);

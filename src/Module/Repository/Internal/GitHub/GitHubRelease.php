@@ -62,6 +62,7 @@ final class GitHubRelease extends Release implements Destroyable
      *
      * @psalm-suppress RedundantPropertyInitializationCheck
      */
+    #[\Override]
     public function destroy(): void
     {
         isset($this->assets) and $this->assets->map(

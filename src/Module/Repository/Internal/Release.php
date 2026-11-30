@@ -32,31 +32,37 @@ abstract class Release implements ReleaseInterface
         $this->assets = AssetsCollection::create($assets);
     }
 
+    #[\Override]
     public function getRepository(): Repository
     {
         return $this->repository;
     }
 
+    #[\Override]
     public function getName(): string
     {
         return $this->name;
     }
 
+    #[\Override]
     public function getTag(): string
     {
         return $this->tag;
     }
 
+    #[\Override]
     public function getVersion(): Version
     {
         return $this->version;
     }
 
+    #[\Override]
     public function getAssets(): AssetsCollection
     {
         return $this->assets;
     }
 
+    #[\Override]
     public function satisfies(Constraint $constraint): bool
     {
         return $constraint->isSatisfiedBy($this->version);

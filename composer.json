@@ -42,11 +42,13 @@
         "roxblnfk/unpoly": "^1.8.1",
         "testo/bridge-mockery": "^0.1.2",
         "testo/bridge-rector": "^0.2.4",
-        "testo/testo": "^0.10.46",
-        "vimeo/psalm": "^6.10 || ^7.0"
+        "testo/testo": "^0.10.46"
     },
     "suggest": {
-        "ext-simplexml": "to support XML configs parsing"
+        "ext-filter": "to read boolean options from environment variables and accept IPv6 hosts in server URLs",
+        "ext-phar": "to extract .zip, .tar, .tar.gz and .tgz archives and .phar files",
+        "ext-simplexml": "to support XML configs parsing",
+        "ext-zlib": "to extract .gz, .tar.gz and .tgz archives"
     },
     "minimum-stability": "dev",
     "prefer-stable": true,
@@ -96,9 +98,9 @@
             "@putenv XDEBUG_MODE=coverage",
             "roave-infection-static-analysis-plugin --ansi --configuration=infection.json.dist --logger-github --ignore-msi-with-no-mutations --only-covered"
         ],
-        "psalm": "psalm",
-        "psalm:baseline": "psalm --set-baseline=psalm-baseline.xml",
-        "psalm:ci": "psalm --output-format=github --shepherd --show-info=false --stats --threads=4",
+        "psalm": "psalm -c vendor-bin/psalm/psalm.xml",
+        "psalm:baseline": "psalm -c vendor-bin/psalm/psalm.xml --set-baseline=vendor-bin/psalm/psalm-baseline.xml",
+        "psalm:ci": "psalm -c vendor-bin/psalm/psalm.xml --output-format=github --shepherd --show-info=false --stats --threads=4",
         "refactor": "rector process --config=rector.php",
         "refactor:ci": "rector process --config=rector.php --dry-run --ansi",
         "structarmed": "structarmed analyse --config=vendor-bin/structarmed/structarmed.php",

@@ -23,6 +23,7 @@ final class BuildRoadRunner implements ApiClientInterface
         private readonly Factory $httpFactory,
     ) {}
 
+    #[\Override]
     public function generateConfig(
         array $plugins,
         ?string $golangVersion = null,
@@ -45,6 +46,7 @@ final class BuildRoadRunner implements ApiClientInterface
         );
     }
 
+    #[\Override]
     public function getAvailablePlugins(?string $search = null): array
     {
         $query = [];

@@ -46,6 +46,7 @@ final class ListSoftware extends Base
      *
      * @return int Command result code
      */
+    #[\Override]
     protected function execute(
         InputInterface $input,
         OutputInterface $output,

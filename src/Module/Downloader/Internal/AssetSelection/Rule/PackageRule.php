@@ -29,6 +29,7 @@ final class PackageRule implements AssetRule
         'snap', 'flatpak', 'msix', 'msixbundle', 'appx', 'appxbundle', 'nupkg',
     ];
 
+    #[\Override]
     public function select(Selection $selection, callable $next): Selection
     {
         $selection->strict and $selection = $selection->remove(

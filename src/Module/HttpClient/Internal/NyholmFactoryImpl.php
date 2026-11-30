@@ -24,6 +24,7 @@ final class NyholmFactoryImpl implements Factory
         private readonly Logger $logger,
     ) {}
 
+    #[\Override]
     public function uri(string $path, array $query = []): UriInterface
     {
         // Build URI with path and query parameters
@@ -33,6 +34,7 @@ final class NyholmFactoryImpl implements Factory
         return new Uri($uri);
     }
 
+    #[\Override]
     public function request(
         string|Method $method,
         string|UriInterface $uri,
@@ -42,6 +44,7 @@ final class NyholmFactoryImpl implements Factory
         return new Request(Method::fromString($method)->value, $uri, $headers);
     }
 
+    #[\Override]
     public function client(): ClientInterface
     {
         return new RedirectingClient((new Psr18Client())->withOptions([

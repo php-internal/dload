@@ -84,6 +84,7 @@ final class Paginator implements \IteratorAggregate, \Countable
      *
      * @return \Traversable<TItem>
      */
+    #[\Override]
     public function getIterator(): \Traversable
     {
         $paginator = $this;
@@ -112,6 +113,7 @@ final class Paginator implements \IteratorAggregate, \Countable
      *
      * @throws \LogicException If counter is not set.
      */
+    #[\Override]
     public function count(): int
     {
         if ($this->totalItems !== null) {

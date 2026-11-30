@@ -72,6 +72,7 @@ final class FileRegistryStorage implements RegistryStorage
         $this->locks = $directory->join(self::LOCKS_DIR);
     }
 
+    #[\Override]
     public function load(RepositoryId $id): ?RepositoryRecord
     {
         $record = $this->readIndex($this->directoryOf($id));
@@ -80,6 +81,7 @@ final class FileRegistryStorage implements RegistryStorage
         return $record?->id->equals($id) === true ? $record : null;
     }
 
+    #[\Override]
     public function save(RepositoryRecord $record): void
     {
         $this->locked($record->id, function () use ($record): void {
@@ -100,6 +102,7 @@ final class FileRegistryStorage implements RegistryStorage
         });
     }
 
+    #[\Override]
     public function all(): iterable
     {
         if (!$this->root->isDir()) {
@@ -121,6 +124,7 @@ final class FileRegistryStorage implements RegistryStorage
         }
     }
 
+    #[\Override]
     public function remove(RepositoryId $id): void
     {
         $this->locked($id, function () use ($id): void {
@@ -138,6 +142,7 @@ final class FileRegistryStorage implements RegistryStorage
         });
     }
 
+    #[\Override]
     public function clear(): void
     {
         $this->root->isDir() and FS::removeDir($this->root);

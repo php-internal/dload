@@ -18,7 +18,7 @@ final class BinaryVersion extends Version
      * Resolves the version from binary command output.
      *
      * @param string $output Output from binary execution
-     * @return BinaryVersion Extracted version
+     * @return static Extracted version
      */
     public static function fromBinaryOutput(string $output): static
     {
@@ -41,6 +41,8 @@ final class BinaryVersion extends Version
      * Only a pre-release may follow the number right away, like `2.0.0rc1`: another word glued to it,
      * like `1.2.3_amd64`, is not a part of the version. Nor is a lone `a` or `b`: like the `c` of
      * OpenSSL's `1.1.1c`, it is a patch letter, not an alpha or a beta.
+     *
+     * @return non-empty-string
      */
     private static function outputVersionPattern(): string
     {

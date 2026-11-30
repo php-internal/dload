@@ -21,7 +21,7 @@ use Internal\DLoad\Module\Common\Internal\Attribute\XPath;
  * ```
  *
  * @psalm-type RepositoryArray = array{
- *     type: non-empty-string,
+ *     type?: non-empty-string,
  *     uri: non-empty-string,
  *     asset-pattern?: non-empty-string,
  *     tag-prefix?: string

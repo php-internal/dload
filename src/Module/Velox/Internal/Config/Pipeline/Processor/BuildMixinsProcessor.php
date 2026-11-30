@@ -18,6 +18,7 @@ use Internal\Path;
  */
 final class BuildMixinsProcessor implements ConfigProcessor
 {
+    #[\Override]
     public function process(ConfigContext $context, callable $next): ConfigContext
     {
         $tomlData = $context->tomlData;

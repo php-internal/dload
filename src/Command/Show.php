@@ -27,6 +27,7 @@ use Symfony\Component\Console\Output\OutputInterface;
 )]
 final class Show extends Base
 {
+    #[\Override]
     public function configure(): void
     {
         parent::configure();
@@ -43,6 +44,7 @@ final class Show extends Base
         );
     }
 
+    #[\Override]
     protected function execute(
         InputInterface $input,
         OutputInterface $output,
@@ -79,7 +81,7 @@ final class Show extends Base
         InputInterface $input,
         OutputInterface $output,
     ): int {
-        $showAll = (bool) $input->getOption('all');
+        $showAll = $input->getOption('all');
         $fallbackPath = $this->resolveDestinationPath($destination, null);
 
         // Downloads of the project config with the definitions they resolve to: `acme/fw#gh` may be a shadowed one
@@ -338,13 +340,15 @@ final class Show extends Base
             return 'unknown';
         }
 
-        $units = ['B', 'KB', 'MB', 'GB', 'TB'];
-        $i = 0;
-        while ($bytes >= 1024 && $i < \count($units) - 1) {
-            $bytes /= 1024;
-            $i++;
+        $size = (float) $bytes;
+        foreach (['B', 'KB', 'MB', 'GB'] as $unit) {
+            if ($size < 1024) {
+                return \sprintf('%.2f %s', $size, $unit);
+            }
+
+            $size /= 1024.0;
         }
 
-        return \sprintf('%.2f %s', $bytes, $units[$i]);
+        return \sprintf('%.2f TB', $size);
     }
 }

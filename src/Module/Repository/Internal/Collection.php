@@ -84,7 +84,7 @@ abstract class Collection implements \IteratorAggregate, \Countable
      * This does not immediately apply the filter, but stores it for later use during iteration.
      *
      * @param callable(T): bool $filter Function that returns true for items to keep
-     * @return $this New filtered collection
+     * @return static New filtered collection
      */
     public function filter(callable $filter): static
     {
@@ -110,7 +110,7 @@ abstract class Collection implements \IteratorAggregate, \Countable
      * Maps each item in the collection using the provided callback.
      *
      * @param callable(T): mixed $map Function that transforms each item
-     * @return $this New collection with mapped items
+     * @return static New collection with mapped items
      */
     public function map(callable $map): static
     {
@@ -127,7 +127,7 @@ abstract class Collection implements \IteratorAggregate, \Countable
      * Creates a new collection excluding items that match the filter.
      *
      * @param callable(T): bool $filter Function that returns true for items to exclude
-     * @return $this New filtered collection
+     * @return static New filtered collection
      *
      * @psalm-suppress MissingClosureParamType
      * @psalm-suppress MixedArgument
@@ -182,7 +182,7 @@ abstract class Collection implements \IteratorAggregate, \Countable
      * Using 0 as a count will reset any previous limit and return all items.
      *
      * @param int<0, max> $count Maximum number of items to include
-     * @return $this New collection with limited items
+     * @return static New collection with limited items
      * @throws \InvalidArgumentException If count is negative
      */
     public function limit(int $count): static
@@ -197,6 +197,7 @@ abstract class Collection implements \IteratorAggregate, \Countable
      *
      * @return \Traversable<array-key, T> Collection iterator
      */
+    #[\Override]
     public function getIterator(): \Traversable
     {
         $combinedFilter = $this->getCombinedFilter();
@@ -218,6 +219,7 @@ abstract class Collection implements \IteratorAggregate, \Countable
      *
      * @return int<0, max> Item count
      */
+    #[\Override]
     public function count(): int
     {
         if ($this->filters === [] && $this->limitCount === 0) {

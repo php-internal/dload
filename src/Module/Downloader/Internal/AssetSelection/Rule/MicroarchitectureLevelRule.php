@@ -19,6 +19,7 @@ use Internal\DLoad\Module\Downloader\Internal\AssetSelection\Selection;
  */
 final class MicroarchitectureLevelRule implements AssetRule
 {
+    #[\Override]
     public function select(Selection $selection, callable $next): Selection
     {
         return $next($selection->rank('level', static fn(Candidate $candidate): int => $candidate->name->level - 1));

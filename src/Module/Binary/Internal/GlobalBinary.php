@@ -31,6 +31,7 @@ final class GlobalBinary extends AbstractBinary
         parent::__construct($name, $config, $executor);
     }
 
+    #[\Override]
     public function getPath(): Path
     {
         $this->resolvePath();

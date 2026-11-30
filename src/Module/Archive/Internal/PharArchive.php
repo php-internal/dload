@@ -26,6 +26,7 @@ final class PharArchive extends PharAwareArchive
      *
      * @param \SplFileInfo $file Archive file
      */
+    #[\Override]
     protected function open(\SplFileInfo $file): \PharData
     {
         return new \PharData($file->getPathname());

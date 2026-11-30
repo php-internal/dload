@@ -116,6 +116,7 @@ final class SoftwareCollection implements \IteratorAggregate, \Countable
      *
      * @return \Traversable<non-empty-string, Software>
      */
+    #[\Override]
     public function getIterator(): \Traversable
     {
         foreach ($this->entries() as $id => $entry) {
@@ -126,6 +127,7 @@ final class SoftwareCollection implements \IteratorAggregate, \Countable
     /**
      * @return int<0, max> Number of distinct software ids.
      */
+    #[\Override]
     public function count(): int
     {
         return \count($this->entries);

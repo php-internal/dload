@@ -31,6 +31,7 @@ final class ZipPharArchive extends PharAwareArchive
      *
      * @param \SplFileInfo $file Archive file
      */
+    #[\Override]
     protected function open(\SplFileInfo $file): \PharData
     {
         $format = \Phar::ZIP | \Phar::GZ;

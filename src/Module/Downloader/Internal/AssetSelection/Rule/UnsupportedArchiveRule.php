@@ -40,6 +40,7 @@ final class UnsupportedArchiveRule implements AssetRule
         private readonly ArchiveFactory $archiveFactory,
     ) {}
 
+    #[\Override]
     public function select(Selection $selection, callable $next): Selection
     {
         $supported = $this->archiveFactory->getSupportedExtensions();

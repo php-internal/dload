@@ -27,26 +27,31 @@ abstract class Asset implements AssetInterface
         protected ?Architecture $arch,
     ) {}
 
+    #[\Override]
     public function getRelease(): ReleaseInterface
     {
         return $this->release;
     }
 
+    #[\Override]
     public function getOperatingSystem(): ?OperatingSystem
     {
         return $this->os;
     }
 
+    #[\Override]
     public function getArchitecture(): ?Architecture
     {
         return $this->arch;
     }
 
+    #[\Override]
     public function getName(): string
     {
         return $this->name;
     }
 
+    #[\Override]
     public function getUri(): string
     {
         return $this->uri;
