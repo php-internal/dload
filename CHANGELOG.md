@@ -1,5 +1,24 @@
 # Changelog
 
+## [1.19.2](https://github.com/php-internal/dload/compare/1.19.1...1.19.2) (2026-11-30)
+
+
+### Bug Fixes
+
+* **downloader:** select Windows builds named `win` (`win-x64`) ([#178](https://github.com/php-internal/dload/issues/178)) ([7b2fe78](https://github.com/php-internal/dload/commit/7b2fe783c4cc55f20cab6b16e94dd6a3734a9010))
+
+
+### Documentation
+
+* add quality badges and an Agent skills section to the README ([#186](https://github.com/php-internal/dload/issues/186)) ([9e7b5e1](https://github.com/php-internal/dload/commit/9e7b5e12ce3ab09fb17b6c11df2f43e8df38a76b))
+* drop `-W` from the install command ([#190](https://github.com/php-internal/dload/issues/190)) ([72a0125](https://github.com/php-internal/dload/commit/72a0125adf0e9fe58775d2579900ede868d35e00))
+
+
+### Code Refactoring
+
+* annotate, finalise and prune internal classes flagged by architecture rules ([3d6649c](https://github.com/php-internal/dload/commit/3d6649cd0a1ad6ac83df73b70bb33cfa08170bdf))
+* make Psalm pass at level 1 and shrink its baseline ([#183](https://github.com/php-internal/dload/issues/183)) ([8ce47fc](https://github.com/php-internal/dload/commit/8ce47fcd4cc37fbce40595f80127ead02c473db8))
+
 ## [1.19.1](https://github.com/php-internal/dload/compare/1.19.0...1.19.1) (2026-10-28)
 
 
