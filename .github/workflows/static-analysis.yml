@@ -5,20 +5,21 @@ on:  # yamllint disable-line rule:truthy
     paths:
       - 'src/**'
       - 'bin/dload'
-      - '.php-cs-fixer.dist.php'
+      - 'vendor-bin/**'
       - 'psalm*'
       - 'composer.*'
-      - 'tools/structarmed/**'
   push:
     paths:
       - 'src/**'
       - 'bin/dload'
-      - '.php-cs-fixer.dist.php'
+      - 'vendor-bin/**'
       - 'psalm*'
       - 'composer.*'
-      - 'tools/structarmed/**'
 
 name: 🔍 Static analysis
+
+permissions:
+  contents: read
 
 jobs:
   psalm:
@@ -39,6 +40,8 @@ jobs:
     steps:
       - name: 📦 Check out the codebase
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: 🛠️ Setup PHP
         uses: shivammathur/setup-php@v2
@@ -70,6 +73,8 @@ jobs:
     steps:
       - name: 📦 Check out the codebase
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: 🛠️ Setup PHP
         uses: shivammathur/setup-php@v2
@@ -83,7 +88,7 @@ jobs:
         with:
           dependency-versions: locked
 
-      # StructArmed lives in its own tools/structarmed namespace, which the root install skips.
+      # StructArmed lives in its own vendor-bin/structarmed namespace, which the root install skips.
       - name: 📥 Install StructArmed
         run: composer bin structarmed install --ansi
 

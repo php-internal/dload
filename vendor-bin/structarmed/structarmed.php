@@ -56,7 +56,7 @@ $architecture = Architecture::define()
         YagniPreset::EXTENDED_CLASS_MUST_BE_ABSTRACT_OR_INSTANTIATED => ['src/Module/Repository/Exception/RateLimitException.php'],
     ])
     // Known debt: module cycles and upward dependencies that need a refactoring of their own.
-    ->baseline('tools/structarmed/baseline.php');
+    ->baseline('vendor-bin/structarmed/baseline.php');
 
 foreach (['exit', 'eval'] as $construct) {
     $architecture->rule("source.must_not_use_{$construct}", new MayNotUseLanguageConstructRule('Source', $construct));
