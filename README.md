@@ -9,8 +9,13 @@
 
 <div align="center">
 
+[![Sponsor](https://img.shields.io/static/v1?style=for-the-badge&label=&message=Sponsor&logo=boosty&logoColor=white&color=%23EA4AAA)](https://boosty.to/roxblnfk)
+
+[![Psalm Level](https://shepherd.dev/github/php-internal/dload/level.svg)](https://shepherd.dev/github/php-internal/dload)
+[![Type Coverage](https://shepherd.dev/github/php-internal/dload/coverage.svg)](https://shepherd.dev/github/php-internal/dload)
+[![Mutation testing badge](https://img.shields.io/endpoint?style=flat&url=https%3A%2F%2Fbadge-api.stryker-mutator.io%2Fgithub.com%2Fphp-internal%2Fdload%2F1.x)](https://dashboard.stryker-mutator.io/reports/github.com/php-internal/dload/1.x)
+[![Codecov](https://codecov.io/gh/php-internal/dload/branch/1.x/graph/badge.svg)](https://app.codecov.io/gh/php-internal/dload/tree/1.x)
 [![Vibe Index](https://img.shields.io/static/v1?label=Vibe+Index&message=2.8&color=1db8a4&style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2ZmZiI%2BPHBhdGggZD0iTTkgNCBROSAxMyAxOCAxMyBROSAxMyA5IDIyIFE5IDEzIDAgMTMgUTkgMTMgOSA0IFoiLz48cGF0aCBkPSJNMTkgMSBRMTkgNiAyNCA2IFExOSA2IDE5IDExIFExOSA2IDE0IDYgUTE5IDYgMTkgMSBaIi8%2BPHBhdGggZD0iTTIwIDE0IFEyMCAxOCAyNCAxOCBRMjAgMTggMjAgMjIgUTIwIDE4IDE2IDE4IFEyMCAxOCAyMCAxNCBaIi8%2BPC9zdmc%2B)](https://github.com/roxblnfk/action-vibe-index)
-[![Support](https://img.shields.io/static/v1?style=flat-square&label=Support&message=%E2%9D%A4&logo=GitHub&color=%23fe0086)](https://boosty.to/roxblnfk)
 
 </div>
 
@@ -36,8 +41,9 @@ With DLoad, you can:
 
 ### Table of Contents
 
-- [Installation](#installation)
-- [Quick Start](#quick-start)
+- [Get Started](#get-started)
+    - [Installation](#installation)
+    - [Quick Start](#quick-start)
 - [Command Line Usage](#command-line-usage)
     - [Initialize Configuration](#initialize-configuration)
     - [Download Software](#download-software)
@@ -73,10 +79,14 @@ With DLoad, you can:
 - [API Rate Limits](#api-rate-limits)
 - [Failure Reporting](#failure-reporting)
 - [Gitlab CI configuration](#gitlab-ci-configuration)
+- [Agent Skills](#agent-skills)
+    - [Set Up by Hand](#set-up-by-hand)
 - [Contributing](#contributing)
 
 
-## Installation
+## Get Started
+
+### Installation
 
 ```bash
 composer require internal/dload -W
@@ -87,7 +97,7 @@ composer require internal/dload -W
 [![License](https://img.shields.io/packagist/l/internal/dload.svg?style=flat-square)](LICENSE.md)
 [![Total DLoads](https://img.shields.io/packagist/dt/internal/dload.svg?style=flat-square)](https://packagist.org/packages/internal/dload/stats)
 
-## Quick Start
+### Quick Start
 
 1. **Install DLoad via Composer**:
 
@@ -867,10 +877,34 @@ Release artifacts:
         - if: $CI_COMMIT_TAG
 ```
 
+## Agent Skills
+
+DLoad comes with the `dload-fetch-tool` [Agent Skill](https://agentskills.io) for coding agents such as Claude Code and Codex, so an agent can download a tool from a GitHub or GitLab release into the project, add it to `dload.xml`, fix a download that picks the wrong asset, and set up the version registry in CI.
+
+Install the [llm/skills](https://github.com/roxblnfk/skills) Composer plugin:
+
+```bash
+composer require --dev llm/skills
+```
+
+On every `composer install` and `update` the plugin copies the skills of the project's packages into `.agents/skills/`, so they match the installed version of DLoad.
+The first time, it offers to link them into the agent directories the project has, such as `.claude/skills/` for Claude Code.
+
+### Set Up by Hand
+
+If you skipped the first-run offer or installed with `--no-interaction`, create `skills.json` next to `composer.json` and run `composer skills:update`.
+A `.claude/skills/` that already holds files has to be moved out of the way first.
+
+```json
+{"aliases": [".claude/skills"]}
+```
+
+`composer skills:show` lists the skills found and where they come from.
+
 ## Contributing
 
 Contributions welcome! Submit Pull Requests to:
 
 - Add new software to the predefined registry
 - Improve DLoad functionality  
-- Enhance documentation and translate this [on other languages](docs/guidelines/how-to-translate-readme-docs.md)
+- Enhance documentation and translate this [on other languages](https://github.com/php-internal/guidelines/blob/main/how-to-translate-readme-docs.md)
