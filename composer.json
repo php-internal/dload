@@ -40,6 +40,7 @@
         "dereuromark/composer-prefer-lowest": "^0.1.10",
         "llm/skills": "^1.9",
         "roxblnfk/unpoly": "^1.8",
+        "testo/bridge-infection": "^0.1.9",
         "testo/bridge-mockery": "^0.1.2",
         "testo/testo": "^0.10.46"
     },
@@ -91,11 +92,11 @@
         "cs:fix": "php-cs-fixer fix -v --config=vendor-bin/code-style/.php-cs-fixer.dist.php",
         "infect": [
             "@putenv XDEBUG_MODE=coverage",
-            "roave-infection-static-analysis-plugin --configuration=infection.json.dist"
+            "infection --threads=max --min-msi=80 --min-covered-msi=80"
         ],
         "infect:ci": [
             "@putenv XDEBUG_MODE=coverage",
-            "roave-infection-static-analysis-plugin --ansi --configuration=infection.json.dist --logger-github --ignore-msi-with-no-mutations --only-covered"
+            "infection --ansi --threads=max --logger-github --show-mutations=0 --min-msi=80 --min-covered-msi=80"
         ],
         "psalm": "psalm -c vendor-bin/psalm/psalm.xml",
         "psalm:baseline": "psalm -c vendor-bin/psalm/psalm.xml --set-baseline=vendor-bin/psalm/psalm-baseline.xml",

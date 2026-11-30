@@ -1,0 +1,19 @@
+{
+    "$schema": "vendor-bin/infection/vendor/infection/infection/resources/schema.json",
+    "source": {
+        "directories": ["src"]
+    },
+    "testFramework": "testo",
+    // The Acceptance suite downloads real releases from GitHub: per mutant that is slow,
+    // rate-limited and flaky, so mutants are judged by the offline Unit and Integration suites.
+    "testFrameworkOptions": "--group=!network",
+    "tmpDir": "runtime",
+    "timeout": 10,
+    "logs": {
+        "text": "runtime/infection.log",
+        "github": true,
+        "stryker": {
+            "report": "1.x"
+        }
+    }
+}
