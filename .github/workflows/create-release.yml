@@ -46,6 +46,8 @@ jobs:
         uses: roxblnfk/action-vibe-index@v1
         with:
           update-files: "README.md, README-zh.md, README-ru.md, README-es.md"
+          # Matches the other badges in its row.
+          badge-style: flat
           # No commit/push here: the action pushes to the trigger branch (1.x),
           # not the checked-out PR branch. Commit & push below with plain git,
           # which targets the current PR branch.
