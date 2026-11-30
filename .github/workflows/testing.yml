@@ -4,143 +4,63 @@ name: 🧪 Unit testing
 
 on:  # yamllint disable-line rule:truthy
   pull_request:
-    branches:
-      - 1.x
   push:
     branches:
       - 1.x
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
-  code-coverage:
-    timeout-minutes: 4
-    runs-on: ${{ matrix.os }}
-    concurrency:
-      cancel-in-progress: true
-      group: code-coverage-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}-${{ matrix.php-version }}-${{ matrix.dependencies }}
-    strategy:
-      fail-fast: true
-      matrix:
-        os:
-          - ubuntu-latest
-        php-version:
-          - '8.2'
-        dependencies:
-          - locked
-    steps:
-      - name: 📦 Check out the codebase
-        uses: actions/checkout@v7
-
-      - name: 🛠️ Setup PHP
-        uses: shivammathur/setup-php@v2
-        with:
-          php-version: ${{ matrix.php-version }}
-          ini-values: error_reporting=E_ALL
-          coverage: xdebug
-
-      - name: 🛠️ Setup problem matchers
-        run: |
-          echo "::add-matcher::${{ runner.tool_cache }}/php.json"
-
-      - name: 🤖 Validate composer.json and composer.lock
-        run: composer validate --ansi --strict
-
-      - name: 📥 Install dependencies with composer
-        uses: ramsey/composer-install@v3
-        with:
-          dependency-versions: ${{ matrix.dependencies }}
-
-      - name: 🧪 Collect code coverage with Xdebug and Testo
-        run: composer test:cc
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: 📤 Upload code coverage report to Codecov
-        uses: codecov/codecov-action@v4
-        with:
-          files: runtime/coverage/clover.xml
-          token: ${{ secrets.CODECOV_TOKEN }}
-          verbose: true
-
   testing:
-    timeout-minutes: 4
-    runs-on: ${{ matrix.os }}
-    concurrency:
-      cancel-in-progress: true
-      group: testing-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}-${{ matrix.php-version }}-${{ matrix.dependencies }}
-    strategy:
-      fail-fast: false
-      matrix:
-        os:
-          - ubuntu-latest
-        php-version:
-          - '8.2'
-          - '8.3'
-          - '8.4'
-          - '8.5'
-          - '8.6'
-        dependencies:
-          - lowest
-          - locked
-          - highest
-        exclude:
-          # The lock file holds packages capped at PHP 8.5
-          - php-version: '8.6'
-            dependencies: locked
-    steps:
-      - name: 📦 Check out the codebase
-        uses: actions/checkout@v7
+    name: Testing
+    uses: spiral/gh-actions/.github/workflows/testo.yml@master
+    with:
+      os: >-
+        ['ubuntu-latest']
+      php: >-
+        ['8.2', '8.3', '8.4', '8.5']
+      dependencies: >-
+        ['lowest', 'locked', 'highest']
+      codecov: true
+      codecov-php: '8.2'
+      codecov-dependencies: locked
+    secrets:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 
-      - name: 🛠️ Setup PHP
-        uses: shivammathur/setup-php@v2
-        with:
-          php-version: ${{ matrix.php-version }}
-          ini-values: error_reporting=E_ALL
-
-      - name: 🛠️ Setup problem matchers
-        run: |
-          echo "::add-matcher::${{ runner.tool_cache }}/php.json"
-
-      - name: 🤖 Validate composer.json and composer.lock
-        run: composer validate --ansi --strict
-
-      - name: 📥 Install dependencies with composer
-        uses: ramsey/composer-install@v3
-        with:
-          dependency-versions: ${{ matrix.dependencies }}
-
-      - name: 🧪 Run tests
-        run: composer test
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  # A separate call because the reusable matrix has no `exclude`:
+  # the lock file holds packages capped at PHP 8.5.
+  testing-php-next:
+    name: Testing
+    uses: spiral/gh-actions/.github/workflows/testo.yml@master
+    with:
+      os: >-
+        ['ubuntu-latest']
+      php: >-
+        ['8.6']
+      dependencies: >-
+        ['lowest', 'highest']
 
   compile-phar:
     timeout-minutes: 4
-    runs-on: ${{ matrix.os }}
-    concurrency:
-      cancel-in-progress: true
-      group: compile-phar-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}-${{ matrix.php-version }}-${{ matrix.dependencies }}
-    strategy:
-      fail-fast: true
-      matrix:
-        os:
-          - ubuntu-latest
-        php-version:
-          - '8.2'
-        dependencies:
-          - locked
+    runs-on: ubuntu-latest
     env:
       DLOAD_PHAR: ".build/phar/dload.phar"
-      DLOAD_PHAR_SIGNATURE: ".build/phar/dload.phar.asc"
     steps:
       - name: 📦 Check out the codebase
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: 🛠️ Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: ${{ matrix.php-version }}
+          php-version: '8.2'
           ini-values: 'error_reporting=E_ALL, memory_limit=-1, phar.readonly=0'
           tools: composer, box
           coverage: none
@@ -153,7 +73,7 @@ jobs:
         uses: ramsey/composer-install@v3
         with:
           composer-options: "--no-dev"
-          dependency-versions: ${{ matrix.dependencies }}
+          dependency-versions: locked
 
       - name: 🔍 Validate configuration for box-project/box
         run: box validate box.json.dist --ansi

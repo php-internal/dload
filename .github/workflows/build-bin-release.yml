@@ -18,6 +18,9 @@ env:
   # payload when a release is published by hand.
   RELEASE_TAG: ${{ inputs.tag || github.event.release.tag_name }}
 
+permissions:
+  contents: read
+
 jobs:
   build-unix:
     runs-on: ubuntu-latest
@@ -35,6 +38,8 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v3
@@ -97,6 +102,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Set up PHP
         uses: shivammathur/setup-php@v2
@@ -186,6 +192,8 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Set up PHP
         uses: shivammathur/setup-php@v2

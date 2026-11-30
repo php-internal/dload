@@ -12,6 +12,10 @@ on:  # yamllint disable-line rule:truthy
 
 name: 🏷️ Add labels
 
+permissions:
+  contents: read
+  pull-requests: write
+
 jobs:
   label:
     uses: wayofdev/gh-actions/.github/workflows/apply-labels.yml@v3.2.0
