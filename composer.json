@@ -38,7 +38,7 @@
         "buggregator/trap": "^1.15",
         "composer/semver": "^3.4",
         "dereuromark/composer-prefer-lowest": "^0.1.10",
-        "llm/skills": "^1.9",
+        "llm/skills": "^1.21",
         "roxblnfk/unpoly": "^1.8",
         "testo/bridge-infection": "^0.1.9",
         "testo/bridge-mockery": "^0.1.2",
