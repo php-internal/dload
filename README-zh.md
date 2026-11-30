@@ -8,8 +8,13 @@
 
 <div align="center">
 
-[![Vibe Index](https://img.shields.io/static/v1?label=Vibe+Index&message=2.8&color=1db8a4&style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2ZmZiI%2BPHBhdGggZD0iTTkgNCBROSAxMyAxOCAxMyBROSAxMyA5IDIyIFE5IDEzIDAgMTMgUTkgMTMgOSA0IFoiLz48cGF0aCBkPSJNMTkgMSBRMTkgNiAyNCA2IFExOSA2IDE5IDExIFExOSA2IDE0IDYgUTE5IDYgMTkgMSBaIi8%2BPHBhdGggZD0iTTIwIDE0IFEyMCAxOCAyNCAxOCBRMjAgMTggMjAgMjIgUTIwIDE4IDE2IDE4IFEyMCAxOCAyMCAxNCBaIi8%2BPC9zdmc%2B)](https://github.com/roxblnfk/action-vibe-index)
-[![Support](https://img.shields.io/static/v1?style=flat-square&label=Support&message=%E2%9D%A4&logo=GitHub&color=%23fe0086)](https://boosty.to/roxblnfk)
+[![Sponsor](https://img.shields.io/static/v1?style=for-the-badge&label=&message=Sponsor&logo=boosty&logoColor=white&color=%23EA4AAA)](https://boosty.to/roxblnfk)
+
+[![Psalm Level](https://shepherd.dev/github/php-internal/dload/level.svg)](https://shepherd.dev/github/php-internal/dload)
+[![Type Coverage](https://shepherd.dev/github/php-internal/dload/coverage.svg)](https://shepherd.dev/github/php-internal/dload)
+[![Mutation testing badge](https://img.shields.io/endpoint?style=flat&url=https%3A%2F%2Fbadge-api.stryker-mutator.io%2Fgithub.com%2Fphp-internal%2Fdload%2F1.x)](https://dashboard.stryker-mutator.io/reports/github.com/php-internal/dload/1.x)
+[![Codecov](https://codecov.io/gh/php-internal/dload/branch/1.x/graph/badge.svg)](https://app.codecov.io/gh/php-internal/dload/tree/1.x)
+[![Vibe Index](https://img.shields.io/static/v1?label=Vibe+Index&message=2.8&color=1db8a4&style=flat&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2ZmZiI%2BPHBhdGggZD0iTTkgNCBROSAxMyAxOCAxMyBROSAxMyA5IDIyIFE5IDEzIDAgMTMgUTkgMTMgOSA0IFoiLz48cGF0aCBkPSJNMTkgMSBRMTkgNiAyNCA2IFExOSA2IDE5IDExIFExOSA2IDE0IDYgUTE5IDYgMTkgMSBaIi8%2BPHBhdGggZD0iTTIwIDE0IFEyMCAxOCAyNCAxOCBRMjAgMTggMjAgMjIgUTIwIDE4IDE2IDE4IFEyMCAxOCAyMCAxNCBaIi8%2BPC9zdmc%2B)](https://github.com/roxblnfk/action-vibe-index)
 
 </div>
 
@@ -35,8 +40,9 @@ DLoad 解决了 PHP 项目中的一个实际问题：如何在分发 PHP 代码�
 
 ### 目录
 
-- [安装](#安装)
-- [快速上手](#快速上手)
+- [开始使用](#开始使用)
+    - [安装](#安装)
+    - [快速上手](#快速上手)
 - [命令行使用](#命令行使用)
     - [初始化配置](#初始化配置)
     - [下载软件](#下载软件)
@@ -72,10 +78,14 @@ DLoad 解决了 PHP 项目中的一个实际问题：如何在分发 PHP 代码�
 - [API 速率限制](#api-速率限制)
 - [失败报告](#失败报告)
 - [Gitlab CI 配置](#gitlab-ci-配置)
+- [Agent 技能](#agent-技能)
+    - [手动配置技能](#手动配置技能)
 - [参与贡献](#参与贡献)
 
 
-## 安装
+## 开始使用
+
+### 安装
 
 ```bash
 composer require internal/dload -W
@@ -86,7 +96,7 @@ composer require internal/dload -W
 [![License](https://img.shields.io/packagist/l/internal/dload.svg?style=flat-square)](LICENSE.md)
 [![Total DLoads](https://img.shields.io/packagist/dt/internal/dload.svg?style=flat-square)](https://packagist.org/packages/internal/dload/stats)
 
-## 快速上手
+### 快速上手
 
 1. **通过 Composer 安装 DLoad**：
 
@@ -837,10 +847,34 @@ Release artifacts:
         - if: $CI_COMMIT_TAG
 ```
 
+## Agent 技能
+
+DLoad 自带 `dload-fetch-tool` [Agent Skill](https://agentskills.io)，供 Claude Code、Codex 等编程智能体使用：借助它，智能体可以把 GitHub 或 GitLab 发布中的工具下载到项目中、将其添加到 `dload.xml`、修复选错资源文件的下载，并在 CI 中配置版本注册表。
+
+安装 Composer 插件 [llm/skills](https://github.com/roxblnfk/skills)：
+
+```bash
+composer require --dev llm/skills
+```
+
+每次执行 `composer install` 和 `update` 时，插件都会把项目各个包的技能复制到 `.agents/skills/`，因此它们与已安装的 DLoad 版本保持一致。
+首次运行时，它会提议把技能链接到项目已有的智能体目录中，例如 Claude Code 的 `.claude/skills/`。
+
+### 手动配置技能
+
+如果你跳过了首次运行时的提示，或使用 `--no-interaction` 安装，请在 `composer.json` 旁边创建 `skills.json` 并运行 `composer skills:update`。
+如果 `.claude/skills/` 中已有文件，需要先将其移走。
+
+```json
+{"aliases": [".claude/skills"]}
+```
+
+`composer skills:show` 会列出找到的技能及其来源。
+
 ## 参与贡献
 
 欢迎贡献！你可以提交拉取请求来：
 
 - 向预定义注册表添加新软件
 - 改进 DLoad 功能  
-- 增强文档并将其翻译为[其他语言](docs/guidelines/how-to-translate-readme-docs.md)
+- 增强文档并将其翻译为[其他语言](https://github.com/php-internal/guidelines/blob/main/how-to-translate-readme-docs.md)

@@ -8,8 +8,13 @@
 
 <div align="center">
 
-[![Vibe Index](https://img.shields.io/static/v1?label=Vibe+Index&message=2.8&color=1db8a4&style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2ZmZiI%2BPHBhdGggZD0iTTkgNCBROSAxMyAxOCAxMyBROSAxMyA5IDIyIFE5IDEzIDAgMTMgUTkgMTMgOSA0IFoiLz48cGF0aCBkPSJNMTkgMSBRMTkgNiAyNCA2IFExOSA2IDE5IDExIFExOSA2IDE0IDYgUTE5IDYgMTkgMSBaIi8%2BPHBhdGggZD0iTTIwIDE0IFEyMCAxOCAyNCAxOCBRMjAgMTggMjAgMjIgUTIwIDE4IDE2IDE4IFEyMCAxOCAyMCAxNCBaIi8%2BPC9zdmc%2B)](https://github.com/roxblnfk/action-vibe-index)
-[![Support](https://img.shields.io/static/v1?style=flat-square&label=Support&message=%E2%9D%A4&logo=GitHub&color=%23fe0086)](https://boosty.to/roxblnfk)
+[![Sponsor](https://img.shields.io/static/v1?style=for-the-badge&label=&message=Sponsor&logo=boosty&logoColor=white&color=%23EA4AAA)](https://boosty.to/roxblnfk)
+
+[![Psalm Level](https://shepherd.dev/github/php-internal/dload/level.svg)](https://shepherd.dev/github/php-internal/dload)
+[![Type Coverage](https://shepherd.dev/github/php-internal/dload/coverage.svg)](https://shepherd.dev/github/php-internal/dload)
+[![Mutation testing badge](https://img.shields.io/endpoint?style=flat&url=https%3A%2F%2Fbadge-api.stryker-mutator.io%2Fgithub.com%2Fphp-internal%2Fdload%2F1.x)](https://dashboard.stryker-mutator.io/reports/github.com/php-internal/dload/1.x)
+[![Codecov](https://codecov.io/gh/php-internal/dload/branch/1.x/graph/badge.svg)](https://app.codecov.io/gh/php-internal/dload/tree/1.x)
+[![Vibe Index](https://img.shields.io/static/v1?label=Vibe+Index&message=2.8&color=1db8a4&style=flat&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2ZmZiI%2BPHBhdGggZD0iTTkgNCBROSAxMyAxOCAxMyBROSAxMyA5IDIyIFE5IDEzIDAgMTMgUTkgMTMgOSA0IFoiLz48cGF0aCBkPSJNMTkgMSBRMTkgNiAyNCA2IFExOSA2IDE5IDExIFExOSA2IDE0IDYgUTE5IDYgMTkgMSBaIi8%2BPHBhdGggZD0iTTIwIDE0IFEyMCAxOCAyNCAxOCBRMjAgMTggMjAgMjIgUTIwIDE4IDE2IDE4IFEyMCAxOCAyMCAxNCBaIi8%2BPC9zdmc%2B)](https://github.com/roxblnfk/action-vibe-index)
 
 </div>
 
@@ -35,8 +40,9 @@ Con DLoad puedes:
 
 ### Tabla de Contenidos
 
-- [Instalación](#instalación)
-- [Inicio Rápido](#inicio-rápido)
+- [Primeros Pasos](#primeros-pasos)
+    - [Instalación](#instalación)
+    - [Inicio Rápido](#inicio-rápido)
 - [Uso desde Línea de Comandos](#uso-desde-línea-de-comandos)
     - [Inicializar Configuración](#inicializar-configuración)
     - [Descargar Software](#descargar-software)
@@ -72,10 +78,14 @@ Con DLoad puedes:
 - [Límites de Rate de la API](#límites-de-rate-de-la-api)
 - [Informe de Fallos](#informe-de-fallos)
 - [Configuración de Gitlab CI](#configuración-de-gitlab-ci)
+- [Skills para Agentes](#skills-para-agentes)
+    - [Configuración Manual de Skills](#configuración-manual-de-skills)
 - [Contribuir](#contribuir)
 
 
-## Instalación
+## Primeros Pasos
+
+### Instalación
 
 ```bash
 composer require internal/dload -W
@@ -86,7 +96,7 @@ composer require internal/dload -W
 [![License](https://img.shields.io/packagist/l/internal/dload.svg?style=flat-square)](LICENSE.md)
 [![Total DLoads](https://img.shields.io/packagist/dt/internal/dload.svg?style=flat-square)](https://packagist.org/packages/internal/dload/stats)
 
-## Inicio Rápido
+### Inicio Rápido
 
 1. **Instala DLoad usando Composer**:
 
@@ -853,10 +863,34 @@ Release artifacts:
         - if: $CI_COMMIT_TAG
 ```
 
+## Skills para Agentes
+
+DLoad incluye la [Agent Skill](https://agentskills.io) `dload-fetch-tool` para agentes de programación como Claude Code y Codex, de modo que un agente puede descargar una herramienta de un release de GitHub o GitLab al proyecto, añadirla a `dload.xml`, corregir una descarga que elige el asset equivocado y configurar el registro de versiones en CI.
+
+Instala el plugin de Composer [llm/skills](https://github.com/roxblnfk/skills):
+
+```bash
+composer require --dev llm/skills
+```
+
+En cada `composer install` y `update` el plugin copia las skills de los paquetes del proyecto a `.agents/skills/`, así que coinciden con la versión instalada de DLoad.
+La primera vez ofrece enlazarlas en los directorios de agentes que tiene el proyecto, como `.claude/skills/` para Claude Code.
+
+### Configuración Manual de Skills
+
+Si omitiste la oferta inicial o instalaste con `--no-interaction`, crea `skills.json` junto a `composer.json` y ejecuta `composer skills:update`.
+Un `.claude/skills/` que ya contiene archivos debe moverse antes a otro lugar.
+
+```json
+{"aliases": [".claude/skills"]}
+```
+
+`composer skills:show` lista las skills encontradas y de dónde vienen.
+
 ## Contribuir
 
 ¡Las contribuciones son bienvenidas! Envía Pull Requests para:
 
 - Agregar nuevo software al registro predefinido
 - Mejorar la funcionalidad de DLoad  
-- Mejorar la documentación y traducirla a [otros idiomas](docs/guidelines/how-to-translate-readme-docs.md)
+- Mejorar la documentación y traducirla a [otros idiomas](https://github.com/php-internal/guidelines/blob/main/how-to-translate-readme-docs.md)

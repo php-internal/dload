@@ -13,7 +13,7 @@
         "text": "runtime/infection.log",
         "github": true,
         "stryker": {
-            "report": "1.x"
+            "badge": "1.x"
         }
     }
 }
