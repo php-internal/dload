@@ -1,6 +1,6 @@
 {
     "require": {
-        "boundwize/structarmed": "^0.19.10",
+        "boundwize/structarmed": "^0.22.22",
         "roxblnfk/unpoly": "^1.8.2"
     },
     "autoload": {

@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace Internal\DLoad\Tools\StructArmed\Rule;
 
 use Boundwize\StructArmed\Analyser\ClassNode;
+use Boundwize\StructArmed\Analyser\ClassSignature;
 use Boundwize\StructArmed\Rule\MultipleRuleViolationInterface;
-use Boundwize\StructArmed\Rule\RuleInterface;
 use Boundwize\StructArmed\Rule\RuleViolation;
-use Internal\DLoad\Tools\StructArmed\Support\ClassSignatures;
+use Boundwize\StructArmed\Rule\SignatureTypesAwareRuleInterface;
 
 /**
  * A class on a module's surface must not name an internal type in its signature.
@@ -20,7 +20,7 @@ use Internal\DLoad\Tools\StructArmed\Support\ClassSignatures;
  * The @internal tag grants no exemption: DLoad is an application, so nearly every class
  * carries it, and the module boundary is drawn by the namespace alone.
  */
-final readonly class InternalMustNotLeakIntoPublicSignatureRule implements RuleInterface, MultipleRuleViolationInterface
+final readonly class InternalMustNotLeakIntoPublicSignatureRule implements SignatureTypesAwareRuleInterface, MultipleRuleViolationInterface
 {
     private const SEGMENT = '\\Internal\\';
 
@@ -44,13 +44,28 @@ final readonly class InternalMustNotLeakIntoPublicSignatureRule implements RuleI
     public function evaluateAll(ClassNode $classNode): array
     {
         $violations = [];
+        $hasPrivateConstructor = $this->hasPrivateConstructor($classNode);
 
-        foreach (ClassSignatures::publicTypes($classNode->file, $classNode->shortName()) as $type) {
-            if (! \str_contains($type, self::SEGMENT)) {
+        foreach ($classNode->signatures as $signature) {
+            $type = $signature->type;
+
+            if (isset($violations[$type]) || ! $signature->isExposed() || ! \str_contains($type, self::SEGMENT)) {
                 continue;
             }
 
-            $violations[] = new RuleViolation(
+            // Typed constants are not part of the surface this rule guards.
+            if ($signature->kind === ClassSignature::CONSTANT) {
+                continue;
+            }
+
+            // A privately promoted constructor param is a private property, not surface:
+            // StructArmed records it a second time as a param of the (public) constructor.
+            // Nothing promoted by a private constructor counts either.
+            if ($signature->isPromoted && ($hasPrivateConstructor || $signature->kind === ClassSignature::PARAM)) {
+                continue;
+            }
+
+            $violations[$type] = new RuleViolation(
                 message: \sprintf(
                     '%s [%s] exposes internal type [%s] in its public signature',
                     $classNode->getType(),
@@ -64,6 +79,17 @@ final readonly class InternalMustNotLeakIntoPublicSignatureRule implements RuleI
             );
         }
 
-        return $violations;
+        return \array_values($violations);
+    }
+
+    private function hasPrivateConstructor(ClassNode $classNode): bool
+    {
+        foreach ($classNode->methods as $method) {
+            if ($method->isConstructor()) {
+                return $method->visibility === 'private';
+            }
+        }
+
+        return false;
     }
 }
