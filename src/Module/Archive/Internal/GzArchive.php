@@ -22,46 +22,13 @@ final class GzArchive extends Archive
     #[\Override]
     public function extract(): \Generator
     {
-        $sourcePath = $this->asset->getRealPath() ?: $this->asset->getPathname();
+        $outputName = $this->outputName();
 
-        $gz = \gzopen($sourcePath, 'rb');
-        $gz !== false or throw new ArchiveException(
-            \sprintf('Could not open "%s" for reading.', $this->asset->getPathname()),
-        );
+        // The archive-relative path of a single-file gzip is just the decompressed file name.
+        /** @var \SplFileInfo|null $fileTo */
+        $fileTo = yield $outputName => new \SplFileInfo($outputName);
 
-        try {
-            $outputName = $this->outputName();
-            $tempPath = \sys_get_temp_dir() . \DIRECTORY_SEPARATOR . $outputName;
-
-            $out = \fopen($tempPath, 'wb');
-            $out !== false or throw new ArchiveException(
-                \sprintf('Could not create temporary file "%s".', $tempPath),
-            );
-
-            try {
-                while (!\gzeof($gz)) {
-                    $chunk = \gzread($gz, 8192);
-                    if ($chunk === false) {
-                        break;
-                    }
-                    \fwrite($out, $chunk);
-                }
-            } finally {
-                \fclose($out);
-            }
-
-            $fileInfo = new \SplFileInfo($tempPath);
-
-            // The archive-relative path of a single-file gzip is just the decompressed file name.
-            /** @var \SplFileInfo|null $fileTo */
-            $fileTo = yield $outputName => $fileInfo;
-
-            if ($fileTo instanceof \SplFileInfo) {
-                \copy($tempPath, $fileTo->getRealPath() ?: $fileTo->getPathname());
-            }
-        } finally {
-            \gzclose($gz);
-        }
+        $fileTo instanceof \SplFileInfo and $this->decompressTo($fileTo->getRealPath() ?: $fileTo->getPathname());
     }
 
     #[\Override]
@@ -69,6 +36,33 @@ final class GzArchive extends Archive
     {
         // The single decompressed file name — derived without touching the gzip stream.
         return [$this->outputName()];
+    }
+
+    private function decompressTo(string $destination): void
+    {
+        $gz = \gzopen($this->asset->getRealPath() ?: $this->asset->getPathname(), 'rb');
+        $gz !== false or throw new ArchiveException(
+            \sprintf('Could not open "%s" for reading.', $this->asset->getPathname()),
+        );
+
+        try {
+            $out = @\fopen($destination, 'wb');
+            $out !== false or throw new ArchiveException(\sprintf('Could not write "%s".', $destination));
+
+            try {
+                while (!\gzeof($gz)) {
+                    $chunk = \gzread($gz, 1024 * 1024);
+                    $chunk === false and throw new ArchiveException(
+                        \sprintf('Could not decompress "%s".', $this->asset->getFilename()),
+                    );
+                    \fwrite($out, $chunk);
+                }
+            } finally {
+                \fclose($out);
+            }
+        } finally {
+            \gzclose($gz);
+        }
     }
 
     /**

@@ -29,14 +29,31 @@ final class GzArchiveTest
     }
 
     #[Test]
-    public function extractYieldsTheDecompressedFile(): void
+    public function extractLeavesNoDecompressedCopyInTheTempDirectory(): void
     {
-        $archive = $this->gzArchive('payload.txt.gz', 'compressed content');
+        $outputName = 'payload-' . \uniqid() . '.txt';
+        $archive = $this->gzArchive($outputName . '.gz', 'compressed content');
 
         $generator = $archive->extract();
-        $extracted = $generator->current();
+        $generator->current();
+        $generator->send(new \SplFileInfo($this->workDir . \DIRECTORY_SEPARATOR . 'unpacked.txt'));
 
-        Assert::same(\file_get_contents($extracted->getPathname()), 'compressed content');
+        Assert::false(\is_file(\sys_get_temp_dir() . \DIRECTORY_SEPARATOR . $outputName));
+    }
+
+    #[Test]
+    public function extractWritesNothingForAnEntryNotSentBack(): void
+    {
+        $outputName = 'payload-' . \uniqid() . '.txt';
+        $archive = $this->gzArchive($outputName . '.gz', 'compressed content');
+
+        $generator = $archive->extract();
+        $generator->current();
+        $generator->next();
+
+        Assert::false($generator->valid());
+        Assert::same(\array_values(\array_diff((array) \scandir($this->workDir), ['.', '..'])), [$outputName . '.gz']);
+        Assert::false(\is_file(\sys_get_temp_dir() . \DIRECTORY_SEPARATOR . $outputName));
     }
 
     #[Test]
@@ -111,17 +128,10 @@ final class GzArchiveTest
         \rmdir($directory);
     }
 
-    /**
-     * Writes a real gzip archive and wraps it, registering the file the extraction will leave in
-     * the system temp directory for cleanup.
-     */
     private function gzArchive(string $archiveName, string $content): GzArchive
     {
         $archivePath = $this->workDir . \DIRECTORY_SEPARATOR . $archiveName;
         \file_put_contents($archivePath, (string) \gzencode($content));
-
-        $outputName = \preg_replace('/\.gz$/i', '', $archiveName);
-        $this->garbage[] = \sys_get_temp_dir() . \DIRECTORY_SEPARATOR . $outputName;
 
         return new GzArchive(new \SplFileInfo($archivePath));
     }
