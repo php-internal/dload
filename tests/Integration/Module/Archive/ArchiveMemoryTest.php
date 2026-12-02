@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Internal\DLoad\Tests\Integration\Module\Archive;
 
 use Internal\DLoad\Module\Archive\ArchiveFactory;
+use Internal\DLoad\Module\Archive\Internal\GzArchive;
 use Internal\DLoad\Module\Archive\Internal\TarArchive;
 use Internal\DLoad\Module\Archive\Internal\ZipPharArchive;
 use Testo\Assert;
@@ -22,7 +23,7 @@ use Testo\Test;
  */
 #[Test]
 #[Group('integration')]
-#[Covers(TarArchive::class, ZipPharArchive::class)]
+#[Covers(TarArchive::class, ZipPharArchive::class, GzArchive::class)]
 final class ArchiveMemoryTest
 {
     private const ENTRY = 'tool-1.0/tool';
@@ -59,7 +60,16 @@ final class ArchiveMemoryTest
         yield 'zip' => ['zip'];
     }
 
-    #[DataProvider('provideArchiveTypes')]
+    /**
+     * Archive types plus a single-file gzip, whose one entry is named after the archive.
+     */
+    public static function provideLargeArchiveTypes(): \Generator
+    {
+        yield from self::provideArchiveTypes();
+        yield 'gz' => ['gz'];
+    }
+
+    #[DataProvider('provideLargeArchiveTypes')]
     public function extractsAnEntryLargerThanTheMemoryLimit(string $type): void
     {
         $archive = $this->buildArchive($type, [self::ENTRY], self::LARGE_SIZE);
@@ -68,13 +78,13 @@ final class ArchiveMemoryTest
         [$exitCode, $output] = $this->runChild($archive, $target);
 
         Assert::same($exitCode, 0, 'Extraction under memory_limit=' . self::MEMORY_LIMIT . " failed:\n{$output}");
-        $extracted = $target . '/' . self::ENTRY;
+        $extracted = $target . '/' . self::entryName($type);
         Assert::true(\is_file($extracted), 'The entry should be extracted');
         Assert::same(\filesize($extracted), self::LARGE_SIZE);
         Assert::same(\hash_file('xxh128', $extracted), \hash_file('xxh128', $this->payload));
     }
 
-    #[DataProvider('provideArchiveTypes')]
+    #[DataProvider('provideLargeArchiveTypes')]
     public function listsEntriesOfAnArchiveLargerThanTheMemoryLimit(string $type): void
     {
         $archive = $this->buildArchive($type, [self::ENTRY], self::LARGE_SIZE);
@@ -82,7 +92,7 @@ final class ArchiveMemoryTest
         [$exitCode, $output] = $this->runChild($archive, 'entries');
 
         Assert::same($exitCode, 0, 'Listing under memory_limit=' . self::MEMORY_LIMIT . " failed:\n{$output}");
-        Assert::same($output, self::ENTRY);
+        Assert::same($output, self::entryName($type));
     }
 
     /**
@@ -139,6 +149,14 @@ final class ArchiveMemoryTest
     }
 
     /**
+     * @return non-empty-string
+     */
+    private static function entryName(string $type): string
+    {
+        return $type === 'gz' ? 'archive' : self::ENTRY;
+    }
+
+    /**
      * Builds the archive without PharData: a tar.gz written and reopened by PharData in one
      * process reads back empty entries on Linux. Every entry holds the same payload.
      *
@@ -163,6 +181,16 @@ final class ArchiveMemoryTest
 
         $out = $type === 'tar' ? \fopen($path, 'wb') : \gzopen($path, 'wb6');
         $write = $type === 'tar' ? \fwrite(...) : \gzwrite(...);
+
+        if ($type === 'gz') {
+            $in = \fopen($this->payload, 'rb');
+            while (!\feof($in)) {
+                $write($out, (string) \fread($in, 1024 * 1024));
+            }
+            \fclose($in);
+            \gzclose($out);
+            return $path;
+        }
 
         foreach ($entries as $entry) {
             $write($out, $this->tarHeader($entry, $size));

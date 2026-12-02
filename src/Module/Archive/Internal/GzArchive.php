@@ -16,6 +16,8 @@ use Internal\DLoad\Module\Archive\Exception\ArchiveException;
  */
 final class GzArchive extends Archive
 {
+    private const INPUT_CHUNK = 8192;
+
     /**
      * @return \Generator<non-empty-string, \SplFileInfo, \SplFileInfo|null, void>
      */
@@ -40,8 +42,8 @@ final class GzArchive extends Archive
 
     private function decompressTo(string $destination): void
     {
-        $gz = \gzopen($this->asset->getRealPath() ?: $this->asset->getPathname(), 'rb');
-        $gz !== false or throw new ArchiveException(
+        $in = @\fopen($this->asset->getRealPath() ?: $this->asset->getPathname(), 'rb');
+        $in !== false or throw new ArchiveException(
             \sprintf('Could not open "%s" for reading.', $this->asset->getPathname()),
         );
 
@@ -50,19 +52,47 @@ final class GzArchive extends Archive
             $out !== false or throw new ArchiveException(\sprintf('Could not write "%s".', $destination));
 
             try {
-                while (!\gzeof($gz)) {
-                    $chunk = \gzread($gz, 1024 * 1024);
-                    $chunk === false and throw new ArchiveException(
-                        \sprintf('Could not decompress "%s".', $this->asset->getFilename()),
-                    );
-                    \fwrite($out, $chunk);
-                }
+                $size = (int) \filesize($this->asset->getRealPath() ?: $this->asset->getPathname());
+                // A gzip file may hold several members back to back; each one is inflated on its own.
+                for ($offset = 0; $offset < $size; $offset += $this->inflateMember($in, $offset, $out));
             } finally {
                 \fclose($out);
             }
         } finally {
-            \gzclose($gz);
+            \fclose($in);
         }
+    }
+
+    /**
+     * Inflates one gzip member into the output.
+     *
+     * Not gzread(): it returns a truncated stream as if it ended, and an empty string forever on
+     * corrupted data.
+     *
+     * @param resource $in
+     * @param resource $out
+     * @return int<1, max> Compressed length of the member
+     */
+    private function inflateMember($in, int $offset, $out): int
+    {
+        \fseek($in, $offset);
+        $context = \inflate_init(\ZLIB_ENCODING_GZIP);
+        $context !== false or throw new ArchiveException('Could not initialize gzip decompression.');
+
+        // A small input chunk bounds the inflated output of one call, even for a highly compressed file.
+        while (\inflate_get_status($context) !== \ZLIB_STREAM_END && !\feof($in)) {
+            $chunk = @\inflate_add($context, (string) \fread($in, self::INPUT_CHUNK), \ZLIB_SYNC_FLUSH);
+            $chunk === false and throw new ArchiveException(
+                \sprintf('"%s" is not a valid gzip archive.', $this->asset->getFilename()),
+            );
+            \fwrite($out, $chunk);
+        }
+
+        \inflate_get_status($context) === \ZLIB_STREAM_END or throw new ArchiveException(
+            \sprintf('"%s" is truncated.', $this->asset->getFilename()),
+        );
+
+        return \max(1, \inflate_get_read_len($context));
     }
 
     /**
