@@ -1,17 +1,17 @@
 ---
 
-name: 🐳 Build binary builder image
+name: 🐳 Build binary builders
 
 on: # yamllint disable-line rule:truthy
   push:
     branches:
       - 1.x
     paths:
-      - docker/bin-builder/**
+      - .github/bin-builder/**
       - .github/workflows/build-bin-builder.yml
   pull_request:
     paths:
-      - docker/bin-builder/**
+      - .github/bin-builder/**
       - .github/workflows/build-bin-builder.yml
   workflow_dispatch:
 
@@ -53,6 +53,9 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Read micro.sfx settings
+        run: cat .github/bin-builder/micro.env >> "$GITHUB_ENV"
+
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
@@ -74,9 +77,15 @@ jobs:
         id: build
         uses: docker/build-push-action@v6
         with:
-          context: docker/bin-builder
+          context: .github/bin-builder
           platforms: linux/${{ matrix.arch }}
           labels: ${{ steps.meta.outputs.labels }}
+          secrets: |
+            github_token=${{ secrets.GITHUB_TOKEN }}
+          build-args: |
+            SPC_VERSION=${{ env.SPC_VERSION }}
+            MICRO_PHP_VERSION=${{ env.MICRO_PHP_VERSION }}
+            PHP_EXTENSIONS=${{ env.PHP_EXTENSIONS }}
           outputs: type=image,name=${{ env.IMAGE }},push-by-digest=true,name-canonical=true,push=${{ env.PUSH }}
           cache-from: type=gha,scope=bin-builder-${{ matrix.arch }}
           cache-to: type=gha,mode=max,scope=bin-builder-${{ matrix.arch }}
@@ -149,3 +158,89 @@ jobs:
         env:
           TAG: ${{ steps.meta.outputs.version }}
         run: docker buildx imagetools inspect "$IMAGE:$TAG"
+
+  # macOS and Windows runners have no Linux containers: their micro.sfx is pushed alone, as an
+  # OCI artifact, and the release combines it with the phar.
+  micro:
+    name: 📦 Build micro.sfx for ${{ matrix.platform }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: macos-arm64
+            runner: macos-15
+            spc: spc-macos-aarch64.tar.gz
+          - platform: windows-x64
+            runner: windows-2022
+            spc: spc-windows-x64.exe
+    defaults:
+      run:
+        shell: bash
+        working-directory: micro-build
+    env:
+      # spc fetches pre-built libraries from the GitHub API; anonymous calls hit the rate limit.
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      SPC_SKIP_BREW_INSTALL: '1'
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Read micro.sfx settings
+        working-directory: .
+        run: |
+          mkdir micro-build
+          tr -d '\r' < .github/bin-builder/micro.env >> "$GITHUB_ENV"
+
+      - name: Download static-php-cli
+        env:
+          SPC_ASSET: ${{ matrix.spc }}
+        run: |
+          curl -fsSL -o "$SPC_ASSET" "https://github.com/crazywhalecc/static-php-cli/releases/download/$SPC_VERSION/$SPC_ASSET"
+          case "$SPC_ASSET" in
+            *.tar.gz) tar -xzf "$SPC_ASSET" && echo "SPC=./spc" >> "$GITHUB_ENV" ;;
+            *) echo "SPC=./$SPC_ASSET" >> "$GITHUB_ENV" ;;
+          esac
+
+      # On Windows, spc unpacks with `tar` given drive paths: Git Bash's GNU tar reads `D:\…` as a
+      # remote host, so the Windows bsdtar has to come first.
+      - name: Build micro.sfx
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then export PATH="/c/Windows/System32:$PATH"; fi
+          "$SPC" download micro --for-extensions="$PHP_EXTENSIONS" --with-php="$MICRO_PHP_VERSION" --prefer-pre-built
+          "$SPC" doctor --auto-fix
+          "$SPC" build "$PHP_EXTENSIONS" --build-micro
+
+      - name: Check the extensions
+        run: |
+          "$SPC" micro:combine ../.github/bin-builder/check-extensions.php --output=check-extensions.exe
+          ./check-extensions.exe "$PHP_EXTENSIONS"
+
+      - name: Set up ORAS
+        if: env.PUSH == 'true'
+        uses: oras-project/setup-oras@v1
+
+      # Only 1.x moves the version tag; a pull request or another branch gets a tag of its own.
+      - name: Push micro.sfx
+        if: env.PUSH == 'true'
+        working-directory: micro-build/buildroot/bin
+        env:
+          PLATFORM: ${{ matrix.platform }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          SOURCE: ${{ github.server_url }}/${{ github.repository }}
+        run: |
+          case "$GITHUB_REF" in
+            refs/heads/1.x) tags="$BUILDER_VERSION-$PLATFORM,$BUILDER_VERSION-${GITHUB_SHA::7}-$PLATFORM" ;;
+            refs/pull/*) tags="pr-$PR_NUMBER-$PLATFORM" ;;
+            *) tags="$(printf '%s' "$GITHUB_REF_NAME" | tr -c 'A-Za-z0-9._-' '-')-$PLATFORM" ;;
+          esac
+          printf '%s' "$GITHUB_TOKEN" | oras login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          oras push "ghcr.io/$GITHUB_REPOSITORY/micro:$tags" micro.sfx \
+            --annotation "org.opencontainers.image.source=$SOURCE"

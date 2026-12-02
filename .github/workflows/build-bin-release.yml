@@ -105,9 +105,12 @@ jobs:
           if-no-files-found: error
 
   build-macos-arm64:
-    runs-on: macos-14
-    timeout-minutes: 30
+    runs-on: macos-15
+    timeout-minutes: 15
     name: 📦 Build macOS ARM64
+    permissions:
+      contents: read
+      packages: read
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -141,36 +144,25 @@ jobs:
           curl -fsSL -o .build/bin/box.phar https://github.com/box-project/box/releases/download/4.6.6/box.phar
           chmod +x .build/bin/box.phar
 
-      - name: Download SPC for macOS ARM64
-        run: |
-          curl -fsSL -o .build/bin/spc https://dl.static-php.dev/static-php-cli/spc-bin/nightly/spc-macos-aarch64
-          chmod +x .build/bin/spc
+      - name: Set up ORAS
+        uses: oras-project/setup-oras@v1
 
-      - name: Download required PHP extensions
-        run: |
-          export SPC_SKIP_BREW_INSTALL=1
-          .build/bin/spc download micro --for-extensions=ctype,dom,filter,libxml,mbstring,phar,simplexml,sockets,curl,tokenizer,xml,xmlwriter,zip,zlib --with-php=8.4 --prefer-pre-built
+      # Built by `.github/workflows/build-bin-builder.yml`.
+      - name: Pull micro.sfx
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Verify environment is ready
         run: |
-          export SPC_SKIP_BREW_INSTALL=1
-          .build/bin/spc doctor --auto-fix
+          printf '%s' "$GITHUB_TOKEN" | oras login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          oras pull "ghcr.io/$GITHUB_REPOSITORY/micro:1-macos-arm64" -o .build/micro
 
       - name: Build PHAR file
         run: |
           php .build/bin/box.phar compile -v
 
-      - name: Build the self-executable binary
-        run: |
-          # Skip Homebrew installation (we don't need it)
-          export SPC_SKIP_BREW_INSTALL=1
-          .build/bin/spc build "ctype,dom,filter,libxml,mbstring,phar,simplexml,sockets,curl,tokenizer,xml,xmlwriter,zip,zlib" --build-micro
-
+      # What `spc micro:combine` does without an ini to embed.
       - name: Combine micro.sfx with the PHAR
         run: |
-          .build/bin/spc micro:combine .build/phar/dload.phar --output=dist/dload
+          cat .build/micro/micro.sfx .build/phar/dload.phar > dist/dload
 
       - name: Test binary
         run: |
@@ -194,12 +186,11 @@ jobs:
 
   build-windows:
     runs-on: windows-2022
-    timeout-minutes: 30
+    timeout-minutes: 15
     name: 📦 Build Windows (x64)
-    # spc fetches pre-built PHP from the GitHub API; without a token it hits the
-    # anonymous rate limit and fails with 403.
-    env:
-      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    permissions:
+      contents: read
+      packages: read
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -231,33 +222,31 @@ jobs:
         run: |
           Invoke-WebRequest -Uri "https://github.com/box-project/box/releases/download/4.6.6/box.phar" -OutFile ".build/bin/box.phar"
 
-      - name: Download SPC for Windows
+      - name: Set up ORAS
+        uses: oras-project/setup-oras@v1
+
+      # Built by `.github/workflows/build-bin-builder.yml`.
+      - name: Pull micro.sfx
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          Invoke-WebRequest -Uri "https://dl.static-php.dev/static-php-cli/spc-bin/nightly/spc-windows-x64.exe" -OutFile ".build/bin/spc.exe"
-
-      - name: Download required PHP extensions
-        run: .build/bin/spc.exe download micro --for-extensions=ctype,dom,filter,libxml,mbstring,phar,simplexml,sockets,curl,tokenizer,xml,xmlwriter,zip,zlib --with-php=8.4 --prefer-pre-built
-
-      #   todo: fix this
-      #      - name: Install UPX for compression
-      #        run: |
-      #          .build/bin/spc.exe install-pkg upx
-
-      - name: Verify environment is ready
-        run: |
-          .build/bin/spc.exe doctor --auto-fix
-
-      - name: Build the self-executable binary
-        run: .build/bin/spc.exe build "ctype,dom,filter,libxml,mbstring,phar,simplexml,sockets,curl,tokenizer,xml,xmlwriter,zip,zlib" --build-micro # --with-upx-pack
+          printf '%s' "$GITHUB_TOKEN" | oras login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          oras pull "ghcr.io/$GITHUB_REPOSITORY/micro:1-windows-x64" -o .build/micro
 
       - name: Build PHAR file
         run: |
           php .build/bin/box.phar compile -v --allow-composer-check-failure
 
+      # What `spc micro:combine` does without an ini to embed.
       - name: Combine micro.sfx with the PHAR
+        shell: bash
         run: |
-          New-Item -Path "dist" -ItemType Directory -Force
-          .build\bin\spc.exe micro:combine .build\phar\dload.phar --output=dist\dload.exe
+          mkdir -p dist
+          cat .build/micro/micro.sfx .build/phar/dload.phar > dist/dload.exe
+
+      - name: Test binary
+        run: dist\dload.exe --help
 
       - name: Zip output
         uses: ksm2/archive-action@v1
