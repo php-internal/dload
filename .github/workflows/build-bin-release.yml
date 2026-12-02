@@ -149,7 +149,7 @@ jobs:
       - name: Download required PHP extensions
         run: |
           export SPC_SKIP_BREW_INSTALL=1
-          .build/bin/spc download micro --for-extensions=ctype,dom,filter,libxml,mbstring,phar,simplexml,sockets,curl,tokenizer,xml,xmlwriter --with-php=8.4 --prefer-pre-built
+          .build/bin/spc download micro --for-extensions=ctype,dom,filter,libxml,mbstring,phar,simplexml,sockets,curl,tokenizer,xml,xmlwriter,zip,zlib --with-php=8.4 --prefer-pre-built
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -166,7 +166,7 @@ jobs:
         run: |
           # Skip Homebrew installation (we don't need it)
           export SPC_SKIP_BREW_INSTALL=1
-          .build/bin/spc build "ctype,dom,filter,libxml,mbstring,phar,simplexml,sockets,curl,tokenizer,xml,xmlwriter" --build-micro
+          .build/bin/spc build "ctype,dom,filter,libxml,mbstring,phar,simplexml,sockets,curl,tokenizer,xml,xmlwriter,zip,zlib" --build-micro
 
       - name: Combine micro.sfx with the PHAR
         run: |
@@ -236,7 +236,7 @@ jobs:
           Invoke-WebRequest -Uri "https://dl.static-php.dev/static-php-cli/spc-bin/nightly/spc-windows-x64.exe" -OutFile ".build/bin/spc.exe"
 
       - name: Download required PHP extensions
-        run: .build/bin/spc.exe download micro --for-extensions=ctype,dom,filter,libxml,mbstring,phar,simplexml,sockets,curl,tokenizer,xml,xmlwriter --with-php=8.4 --prefer-pre-built
+        run: .build/bin/spc.exe download micro --for-extensions=ctype,dom,filter,libxml,mbstring,phar,simplexml,sockets,curl,tokenizer,xml,xmlwriter,zip,zlib --with-php=8.4 --prefer-pre-built
 
       #   todo: fix this
       #      - name: Install UPX for compression
@@ -248,7 +248,7 @@ jobs:
           .build/bin/spc.exe doctor --auto-fix
 
       - name: Build the self-executable binary
-        run: .build/bin/spc.exe build "ctype,dom,filter,libxml,mbstring,phar,simplexml,sockets,curl,tokenizer,xml,xmlwriter" --build-micro # --with-upx-pack
+        run: .build/bin/spc.exe build "ctype,dom,filter,libxml,mbstring,phar,simplexml,sockets,curl,tokenizer,xml,xmlwriter,zip,zlib" --build-micro # --with-upx-pack
 
       - name: Build PHAR file
         run: |
