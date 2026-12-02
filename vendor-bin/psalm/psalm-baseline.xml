@@ -66,11 +66,6 @@
       <code><![CDATA[$archive]]></code>
     </PropertyNotSetInConstructor>
   </file>
-  <file src="src/Module/Archive/Internal/TarPharArchive.php">
-    <PropertyNotSetInConstructor>
-      <code><![CDATA[TarPharArchive]]></code>
-    </PropertyNotSetInConstructor>
-  </file>
   <file src="src/Module/Archive/Internal/ZipPharArchive.php">
     <PropertyNotSetInConstructor>
       <code><![CDATA[ZipPharArchive]]></code>

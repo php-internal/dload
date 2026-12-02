@@ -38,4 +38,15 @@ final class ZipPharArchive extends PharAwareArchive
 
         return new \PharData($file->getPathname(), 0, null, $format);
     }
+
+    /**
+     * Reads through the zip extension when it is loaded: Phar holds a deflated entry in memory.
+     */
+    #[\Override]
+    protected function entryStream(string $relativePath): ?string
+    {
+        return \extension_loaded('zip')
+            ? 'zip://' . ($this->asset->getRealPath() ?: $this->asset->getPathname()) . '#' . $relativePath
+            : null;
+    }
 }

@@ -46,8 +46,9 @@
     },
     "suggest": {
         "ext-filter": "to read boolean options from environment variables and accept IPv6 hosts in server URLs",
-        "ext-phar": "to extract .zip, .tar, .tar.gz and .tgz archives and .phar files",
+        "ext-phar": "to extract .zip archives and .phar files",
         "ext-simplexml": "to support XML configs parsing",
+        "ext-zip": "to extract .zip entries without holding them in memory",
         "ext-zlib": "to extract .gz, .tar.gz and .tgz archives"
     },
     "minimum-stability": "dev",
