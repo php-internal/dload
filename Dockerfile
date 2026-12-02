@@ -1,6 +1,9 @@
 ARG COMPOSER_VERSION="2.8.4"
 
-FROM ghcr.io/context-hub/docker-ctx-binary/bin-builder:latest AS builder
+# Built from `docker/bin-builder` by `.github/workflows/build-bin-builder.yml`.
+ARG BUILDER_IMAGE="ghcr.io/php-internal/dload/bin-builder:1"
+
+FROM ${BUILDER_IMAGE} AS builder
 
 # Define build arguments for target platform
 ARG TARGET_OS="linux"
