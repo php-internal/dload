@@ -68,11 +68,15 @@ abstract class PharAwareArchive extends Archive
 
             if ($fileTo instanceof \SplFileInfo) {
                 $destination = $fileTo->getRealPath() ?: $fileTo->getPathname();
-                // Read the entry via PharFileInfo::getContent(): unlike copy() over the phar://
-                // stream, it reliably decompresses tar.gz/zip entries across platforms.
-                $file instanceof \PharFileInfo
-                    ? \file_put_contents($destination, $file->getContent())
-                    : \copy($file->getPathname(), $destination);
+                $stream = $this->entryStream($relativePath);
+                // Without a stream of its own, read the entry via PharFileInfo::getContent(): it holds
+                // the entry in memory, but unlike copy() over the phar:// stream, it reliably
+                // decompresses entries across platforms.
+                match (true) {
+                    $stream !== null => $this->copyStream($stream, $destination),
+                    $file instanceof \PharFileInfo => \file_put_contents($destination, $file->getContent()),
+                    default => \copy($file->getPathname(), $destination),
+                };
             }
         }
     }
@@ -102,4 +106,38 @@ abstract class PharAwareArchive extends Archive
      * @param \SplFileInfo $file Archive file
      */
     abstract protected function open(\SplFileInfo $file): \PharData;
+
+    /**
+     * A stream URL that reads the entry without holding it in memory, when the format has one.
+     *
+     * @param string $relativePath Archive-relative path with forward slashes
+     */
+    protected function entryStream(string $relativePath): ?string
+    {
+        return null;
+    }
+
+    /**
+     * Copies chunk by chunk: an entry may be larger than the memory limit.
+     */
+    private function copyStream(string $source, string $destination): void
+    {
+        $in = @\fopen($source, 'rb');
+        $in === false and throw new ArchiveException(\sprintf('Could not read "%s".', $source));
+
+        try {
+            $out = @\fopen($destination, 'wb');
+            $out === false and throw new ArchiveException(\sprintf('Could not write "%s".', $destination));
+
+            try {
+                \stream_copy_to_stream($in, $out) === false and throw new ArchiveException(
+                    \sprintf('Could not copy "%s" to "%s".', $source, $destination),
+                );
+            } finally {
+                \fclose($out);
+            }
+        } finally {
+            \fclose($in);
+        }
+    }
 }

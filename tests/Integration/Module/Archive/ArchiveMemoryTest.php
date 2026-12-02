@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Internal\DLoad\Tests\Integration\Module\Archive;
 
 use Internal\DLoad\Module\Archive\ArchiveFactory;
-use Internal\DLoad\Module\Archive\Internal\TarPharArchive;
+use Internal\DLoad\Module\Archive\Internal\TarArchive;
 use Internal\DLoad\Module\Archive\Internal\ZipPharArchive;
 use Testo\Assert;
 use Testo\Codecov\Covers;
@@ -22,7 +22,7 @@ use Testo\Test;
  */
 #[Test]
 #[Group('integration')]
-#[Covers(TarPharArchive::class, ZipPharArchive::class)]
+#[Covers(TarArchive::class, ZipPharArchive::class)]
 final class ArchiveMemoryTest
 {
     private const ENTRY = 'tool-1.0/tool';
@@ -102,7 +102,8 @@ final class ArchiveMemoryTest
         }
         unset($extractor);
 
-        Assert::same($this->listTempDir(), ['archive.' . $type, 'extracted', 'payload']);
+        $left = $this->listTempDir();
+        Assert::same($left, ['archive.' . $type, 'extracted', 'payload'], 'Left behind: ' . \implode(', ', $left));
         Assert::same(\file_get_contents($target . '/tool-1.0/b'), \file_get_contents($this->payload));
     }
 
@@ -119,7 +120,8 @@ final class ArchiveMemoryTest
         unset($extractor);
         \gc_collect_cycles();
 
-        Assert::same($this->listTempDir(), ['archive.' . $type, 'payload']);
+        $left = $this->listTempDir();
+        Assert::same($left, ['archive.' . $type, 'payload'], 'Left behind: ' . \implode(', ', $left));
     }
 
     #[BeforeTest]

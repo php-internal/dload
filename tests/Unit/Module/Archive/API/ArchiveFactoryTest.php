@@ -9,7 +9,7 @@ use Internal\DLoad\Module\Archive\ArchiveFactory;
 use Internal\DLoad\Module\Archive\Internal\GzArchive;
 use Internal\DLoad\Module\Archive\Internal\NullArchive;
 use Internal\DLoad\Module\Archive\Internal\PharArchive;
-use Internal\DLoad\Module\Archive\Internal\TarPharArchive;
+use Internal\DLoad\Module\Archive\Internal\TarArchive;
 use Internal\DLoad\Module\Archive\Internal\ZipPharArchive;
 use Internal\DLoad\Tests\Unit\Module\Archive\Stub\ArchiveFixtureGenerator;
 use Testo\Assert;
@@ -42,16 +42,16 @@ final class ArchiveFactoryTest
     public static function provideArchiveFiles(): \Generator
     {
         yield 'zip file' => ['archive.zip', ZipPharArchive::class];
-        yield 'tar.gz file' => ['archive.tar.gz', TarPharArchive::class];
+        yield 'tar.gz file' => ['archive.tar.gz', TarArchive::class];
         yield 'phar file' => ['archive.phar', PharArchive::class];
     }
 
     public static function provideNamesWithOverlappingExtensions(): \Generator
     {
-        yield 'tar.gz' => ['tool.tar.gz', TarPharArchive::class];
-        yield 'tgz' => ['tool.tgz', TarPharArchive::class];
-        yield 'uppercase tgz' => ['tool.TGZ', TarPharArchive::class];
-        yield 'tar' => ['tool.tar', TarPharArchive::class];
+        yield 'tar.gz' => ['tool.tar.gz', TarArchive::class];
+        yield 'tgz' => ['tool.tgz', TarArchive::class];
+        yield 'uppercase tgz' => ['tool.TGZ', TarArchive::class];
+        yield 'tar' => ['tool.tar', TarArchive::class];
         yield 'gz' => ['tool.gz', GzArchive::class];
         yield 'tar earlier in the name' => ['tool.tar.bin.gz', GzArchive::class];
         yield 'tar under another compression' => ['tool.tar.xz', NullArchive::class];

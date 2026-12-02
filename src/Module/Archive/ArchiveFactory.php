@@ -8,7 +8,7 @@ use Closure as ArchiveMatcher;
 use Internal\DLoad\Module\Archive\Internal\GzArchive;
 use Internal\DLoad\Module\Archive\Internal\NullArchive;
 use Internal\DLoad\Module\Archive\Internal\PharArchive;
-use Internal\DLoad\Module\Archive\Internal\TarPharArchive;
+use Internal\DLoad\Module\Archive\Internal\TarArchive;
 use Internal\DLoad\Module\Archive\Internal\ZipPharArchive;
 
 /**
@@ -125,17 +125,17 @@ final class ArchiveFactory
         // Registered after `gz`: the matchers added last are tried first.
         $this->extend($this->matcher(
             'tar.gz',
-            static fn(\SplFileInfo $info): Archive => new TarPharArchive($info),
+            static fn(\SplFileInfo $info): Archive => new TarArchive($info),
         ), ['tar.gz']);
 
         $this->extend($this->matcher(
             'tgz',
-            static fn(\SplFileInfo $info): Archive => new TarPharArchive($info),
+            static fn(\SplFileInfo $info): Archive => new TarArchive($info),
         ), ['tgz']);
 
         $this->extend($this->matcher(
             'tar',
-            static fn(\SplFileInfo $info): Archive => new TarPharArchive($info),
+            static fn(\SplFileInfo $info): Archive => new TarArchive($info),
         ), ['tar']);
 
         $this->extend($this->matcher(

@@ -8,7 +8,7 @@ use Internal\DLoad\Module\Archive\Archive;
 use Internal\DLoad\Module\Archive\ArchiveFactory;
 use Internal\DLoad\Module\Archive\Internal\NullArchive;
 use Internal\DLoad\Module\Archive\Internal\PharArchive;
-use Internal\DLoad\Module\Archive\Internal\TarPharArchive;
+use Internal\DLoad\Module\Archive\Internal\TarArchive;
 use Internal\DLoad\Module\Archive\Internal\ZipPharArchive;
 use Testo\Assert;
 use Testo\Core\Exception\SkipTest;
@@ -43,9 +43,9 @@ final class ArchiveIntegrationTest
     public static function provideArchiveTypes(): \Generator
     {
         yield 'zip' => ['zip', ZipPharArchive::class];
-        yield 'tar.gz' => ['tar.gz', TarPharArchive::class];
-        yield 'tgz' => ['tgz', TarPharArchive::class];
-        yield 'tar' => ['tar', TarPharArchive::class];
+        yield 'tar.gz' => ['tar.gz', TarArchive::class];
+        yield 'tgz' => ['tgz', TarArchive::class];
+        yield 'tar' => ['tar', TarArchive::class];
         yield 'phar' => ['phar', PharArchive::class];
         yield 'exe' => ['exe', NullArchive::class];
     }
