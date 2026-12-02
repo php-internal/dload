@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace Internal\DLoad\Tests\Unit\Module\Archive\Internal;
 
+use Internal\DLoad\Module\Archive\Exception\ArchiveException;
 use Internal\DLoad\Module\Archive\Internal\GzArchive;
 use Testo\Assert;
 use Testo\Codecov\Covers;
 use Testo\Data\DataProvider;
+use Testo\Expect;
 use Testo\Lifecycle\AfterTest;
 use Testo\Lifecycle\BeforeTest;
 use Testo\Test;
@@ -98,6 +100,50 @@ final class GzArchiveTest
 
         Assert::true(\is_file($destination));
         Assert::same(\file_get_contents($destination), 'compressed content');
+    }
+
+    #[Test]
+    public function extractDecompressesEveryMemberOfAConcatenatedArchive(): void
+    {
+        $archivePath = $this->workDir . \DIRECTORY_SEPARATOR . 'payload.txt.gz';
+        \file_put_contents($archivePath, \gzencode('first member, ') . \gzencode('second member'));
+        $destination = $this->workDir . \DIRECTORY_SEPARATOR . 'unpacked.txt';
+
+        $generator = (new GzArchive(new \SplFileInfo($archivePath)))->extract();
+        $generator->current();
+        $generator->send(new \SplFileInfo($destination));
+
+        Assert::same(\file_get_contents($destination), 'first member, second member');
+    }
+
+    #[Test]
+    public function extractRejectsATruncatedArchive(): never
+    {
+        $compressed = (string) \gzencode(\random_bytes(64 * 1024));
+        $archivePath = $this->workDir . \DIRECTORY_SEPARATOR . 'payload.txt.gz';
+        \file_put_contents($archivePath, \substr($compressed, 0, \intdiv(\strlen($compressed), 2)));
+
+        $generator = (new GzArchive(new \SplFileInfo($archivePath)))->extract();
+        $generator->current();
+
+        Expect::exception(ArchiveException::class)->withMessage('"payload.txt.gz" is truncated.');
+
+        $generator->send(new \SplFileInfo($this->workDir . \DIRECTORY_SEPARATOR . 'unpacked.txt'));
+    }
+
+    #[Test]
+    public function extractRejectsACorruptedArchive(): never
+    {
+        $compressed = (string) \gzencode(\random_bytes(64 * 1024));
+        $archivePath = $this->workDir . \DIRECTORY_SEPARATOR . 'payload.txt.gz';
+        \file_put_contents($archivePath, \substr_replace($compressed, \str_repeat("\xAA", 64), 40, 64));
+
+        $generator = (new GzArchive(new \SplFileInfo($archivePath)))->extract();
+        $generator->current();
+
+        Expect::exception(ArchiveException::class)->withMessage('"payload.txt.gz" is not a valid gzip archive.');
+
+        $generator->send(new \SplFileInfo($this->workDir . \DIRECTORY_SEPARATOR . 'unpacked.txt'));
     }
 
     #[BeforeTest]
