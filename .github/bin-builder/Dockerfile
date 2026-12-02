@@ -1,3 +1,5 @@
+# syntax=docker/dockerfile:1
+
 # Builder of the Linux dload binary: Composer and Box build the phar, and static-php-cli combines it
 # with the micro.sfx prebuilt here. The image is built by `.github/workflows/build-bin-builder.yml`
 # and pulled by the release `Dockerfile`, which expects the paths below.
@@ -7,13 +9,17 @@ ARG PHP_VERSION=8.4
 FROM composer:2 AS composer
 FROM php:${PHP_VERSION}-cli-alpine
 
+# Passed from `micro.env`, shared with the macOS and Windows micro.sfx builds.
 # static-php-cli 3 reworked its CLI; the commands below are those of 2.x.
-ARG SPC_VERSION=2.8.5
+ARG SPC_VERSION
+ARG MICRO_PHP_VERSION
+ARG PHP_EXTENSIONS
 ARG BOX_VERSION=4.7.1
-ARG MICRO_PHP_VERSION=8.4
-ARG PHP_EXTENSIONS=ctype,curl,dom,filter,libxml,mbstring,phar,simplexml,sockets,tokenizer,xml,xmlwriter,zip,zlib
 
 ENV COMPOSER_ALLOW_SUPERUSER=1
+
+RUN test -n "${SPC_VERSION}" && test -n "${MICRO_PHP_VERSION}" && test -n "${PHP_EXTENSIONS}" \
+    || { echo 'Pass the build arguments of micro.env' >&2; exit 1; }
 
 RUN apk add --no-cache bash file git unzip upx wget
 
@@ -30,7 +36,10 @@ RUN wget -O /usr/local/bin/box "https://github.com/box-project/box/releases/down
 
 ENV PATH="/build-tools/static-php-cli/bin:$PATH"
 
-RUN cd /build-tools/static-php-cli \
+# spc lists releases through the GitHub API, which rate-limits anonymous calls from shared runners.
+# The token is mounted for this step only and stays out of the image.
+RUN --mount=type=secret,id=github_token,env=GITHUB_TOKEN \
+    cd /build-tools/static-php-cli \
     && ./bin/spc install-pkg upx \
     && ./bin/spc download micro --for-extensions="${PHP_EXTENSIONS}" --with-php="${MICRO_PHP_VERSION}" --prefer-pre-built \
     && ./bin/spc doctor --auto-fix \

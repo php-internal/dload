@@ -1,6 +1,6 @@
 ARG COMPOSER_VERSION="2.8.4"
 
-# Built from `docker/bin-builder` by `.github/workflows/build-bin-builder.yml`.
+# Built from `.github/bin-builder` by `.github/workflows/build-bin-builder.yml`.
 ARG BUILDER_IMAGE="ghcr.io/php-internal/dload/bin-builder:1"
 
 FROM ${BUILDER_IMAGE} AS builder
