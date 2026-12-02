@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.19.3](https://github.com/php-internal/dload/compare/1.19.2...1.19.3) (2026-12-02)
+
+
+### Bug Fixes
+
+* **archive:** extract tar and zip entries without holding them in memory ([8cfb76f](https://github.com/php-internal/dload/commit/8cfb76f406d8ee9fa8a538cd83fb92fa9cc2bd90))
+* **archive:** reject a truncated or corrupted .gz instead of writing part of it ([00c4455](https://github.com/php-internal/dload/commit/00c44559ae0b0be1e3852cb357e1a6131f47988c))
+* **archive:** stop leaving decompressed .gz files in the system temp directory ([6d0989e](https://github.com/php-internal/dload/commit/6d0989e6eca80abaa1ee74c1838690a22aa3b016))
+* **bin:** build the macOS binary on macos-15, since macos-14 runners are retired ([#194](https://github.com/php-internal/dload/issues/194)) ([69ac8f6](https://github.com/php-internal/dload/commit/69ac8f6dc8cd21c394dcc84e3229739df5acee17))
+
 ## [1.19.2](https://github.com/php-internal/dload/compare/1.19.1...1.19.2) (2026-11-30)
 
 
