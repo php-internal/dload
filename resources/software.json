@@ -87,6 +87,24 @@
             }
         },
         {
+            "name": "DoltLite",
+            "alias": "doltlite",
+            "description": "DoltLite is a version-controlled SQLite: the shared library with Dolt's branch, merge and diff built in.",
+            "homepage": "https://github.com/dolthub/doltlite",
+            "repositories": [
+                {
+                    "type": "github",
+                    "uri": "dolthub/doltlite",
+                    "asset-pattern": "/^doltlite-lib-.+\\.zip$/"
+                }
+            ],
+            "files": [
+                {
+                    "pattern": "/^libdoltlite\\.(?:so|dll|dylib)$/"
+                }
+            ]
+        },
+        {
             "name": "ProtoC PHP gRPC Plugin",
             "alias": "protoc-gen-php-grpc",
             "description": "Protobuf PHP gRPC generator plugin",
