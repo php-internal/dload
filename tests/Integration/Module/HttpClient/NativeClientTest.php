@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Internal\DLoad\Tests\Integration\Module\HttpClient;
 
+use Internal\DLoad\Module\HttpClient\Internal\CaBundle;
 use Internal\DLoad\Module\HttpClient\Internal\NativeClient;
 use Internal\DLoad\Module\HttpClient\Internal\NativeStream;
 use Internal\DLoad\Module\HttpClient\Internal\NetworkException;
@@ -19,7 +20,11 @@ use Testo\Test;
 
 #[Test]
 #[Group('integration')]
-#[Covers(NativeClient::class, NativeStream::class)]
+#[Covers(NativeClient::class)]
+#[Covers(NativeStream::class)]
+#[Covers(CaBundle::class)]
+#[Covers(NetworkException::class)]
+#[Covers(RequestException::class)]
 final class NativeClientTest
 {
     private const PROXY_VARIABLES = ['http_proxy', 'HTTP_PROXY', 'no_proxy', 'NO_PROXY'];

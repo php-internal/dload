@@ -30,7 +30,8 @@ use Testo\Test;
  */
 #[Test]
 #[Group('integration')]
-#[Covers(ClientResolver::class, NyholmFactoryImpl::class)]
+#[Covers(ClientResolver::class)]
+#[Covers(NyholmFactoryImpl::class)]
 final class ClientContractTest
 {
     private const IMPLEMENTATIONS = [

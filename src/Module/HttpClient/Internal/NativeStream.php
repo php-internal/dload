@@ -114,6 +114,7 @@ final class NativeStream implements StreamInterface
             return '';
         }
 
+        $this->size === null or $length = \min($length, $this->size - $this->position);
         $chunk = \fread($this->stream, $length);
         if ($chunk === false || $chunk === '') {
             (\stream_get_meta_data($this->stream)['timed_out'] ?? false)
