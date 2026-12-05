@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.20.0](https://github.com/php-internal/dload/compare/1.19.3...1.20.0) (2026-12-05)
+
+
+### Features
+
+* **http:** send requests through Guzzle or Symfony HttpClient when the project has one, else through PHP streams ([#197](https://github.com/php-internal/dload/issues/197)) ([d165e9f](https://github.com/php-internal/dload/commit/d165e9fb067ac6ea2e140a94662b53d37afa07a3))
+
+
+### Bug Fixes
+
+* **download:** fail a download that ends short of its Content-Length instead of keeping the partial file ([d165e9f](https://github.com/php-internal/dload/commit/d165e9fb067ac6ea2e140a94662b53d37afa07a3))
+* **http:** pass the CA bundle found for a statically built PHP to Guzzle and Symfony HttpClient too ([d165e9f](https://github.com/php-internal/dload/commit/d165e9fb067ac6ea2e140a94662b53d37afa07a3))
+* **http:** read no further than Content-Length in the stream-based client ([d165e9f](https://github.com/php-internal/dload/commit/d165e9fb067ac6ea2e140a94662b53d37afa07a3))
+
 ## [1.19.3](https://github.com/php-internal/dload/compare/1.19.2...1.19.3) (2026-12-02)
 
 
