@@ -16,8 +16,16 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # Every test runs once per HTTP client: `native` is the stream-based fallback the root install gets,
+  # the others install that library from its vendor-bin namespace and run through its testo.php.
+  # The client follows the job's dependency set: `lowest` installs its lowest version, any other its highest.
   testing:
-    name: Testing
+    name: Testing (${{ matrix.client }}, ${{ matrix.dependencies }})
+    strategy:
+      fail-fast: false
+      matrix:
+        client: ['native', 'guzzle', 'symfony-http-client']
+        dependencies: ['lowest', 'locked', 'highest']
     uses: spiral/gh-actions/.github/workflows/testo.yml@master
     with:
       os: >-
@@ -25,7 +33,13 @@ jobs:
       php: >-
         ['8.2', '8.3', '8.4', '8.5']
       dependencies: >-
-        ['lowest', 'locked', 'highest']
+        ['${{ matrix.dependencies }}']
+      run: >-
+        ${{ matrix.client == 'native' && 'vendor/bin/testo' || format(
+        'composer bin {0} update --no-interaction --no-progress {1} && vendor/bin/testo --config=vendor-bin/{0}/testo.php',
+        matrix.client,
+        matrix.dependencies == 'lowest' && '--prefer-lowest' || ''
+        ) }}
       codecov: true
       codecov-php: '8.2'
       codecov-dependencies: locked
@@ -35,7 +49,12 @@ jobs:
   # A separate call because the reusable matrix has no `exclude`:
   # the lock file holds packages capped at PHP 8.5.
   testing-php-next:
-    name: Testing
+    name: Testing (${{ matrix.client }}, ${{ matrix.dependencies }})
+    strategy:
+      fail-fast: false
+      matrix:
+        client: ['native', 'guzzle', 'symfony-http-client']
+        dependencies: ['lowest', 'highest']
     uses: spiral/gh-actions/.github/workflows/testo.yml@master
     with:
       os: >-
@@ -43,7 +62,14 @@ jobs:
       php: >-
         ['8.6']
       dependencies: >-
-        ['lowest', 'highest']
+        ['${{ matrix.dependencies }}']
+      # PHP 8.6 is in development: allow libraries that do not declare support yet, as the root install does.
+      run: >-
+        ${{ matrix.client == 'native' && 'vendor/bin/testo' || format(
+        'composer bin {0} update --no-interaction --no-progress --ignore-platform-req=php {1} && vendor/bin/testo --config=vendor-bin/{0}/testo.php',
+        matrix.client,
+        matrix.dependencies == 'lowest' && '--prefer-lowest' || ''
+        ) }}
 
   compile-phar:
     timeout-minutes: 4

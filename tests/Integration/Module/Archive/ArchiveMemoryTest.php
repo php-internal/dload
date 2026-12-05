@@ -23,7 +23,9 @@ use Testo\Test;
  */
 #[Test]
 #[Group('integration')]
-#[Covers(TarArchive::class, ZipPharArchive::class, GzArchive::class)]
+#[Covers(TarArchive::class)]
+#[Covers(ZipPharArchive::class)]
+#[Covers(GzArchive::class)]
 final class ArchiveMemoryTest
 {
     private const ENTRY = 'tool-1.0/tool';

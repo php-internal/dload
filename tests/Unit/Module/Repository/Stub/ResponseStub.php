@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Internal\DLoad\Tests\Unit\Module\Repository\Stub;
 
+use Nyholm\Psr7\Stream;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\StreamInterface;
 
@@ -118,75 +119,7 @@ final class ResponseStub implements ResponseInterface
 
     public function getBody(): StreamInterface
     {
-        return new class($this->body) implements StreamInterface {
-            public function __construct(private readonly string $content) {}
-
-            public function __toString(): string
-            {
-                return $this->content;
-            }
-
-            public function close(): void {}
-
-            public function detach()
-            {
-                return null;
-            }
-
-            public function getSize(): ?int
-            {
-                return \strlen($this->content);
-            }
-
-            public function tell(): int
-            {
-                return 0;
-            }
-
-            public function eof(): bool
-            {
-                return true;
-            }
-
-            public function isSeekable(): bool
-            {
-                return false;
-            }
-
-            public function seek(int $offset, int $whence = SEEK_SET): void {}
-
-            public function rewind(): void {}
-
-            public function isWritable(): bool
-            {
-                return false;
-            }
-
-            public function write(string $string): int
-            {
-                return 0;
-            }
-
-            public function isReadable(): bool
-            {
-                return true;
-            }
-
-            public function read(int $length): string
-            {
-                return $this->content;
-            }
-
-            public function getContents(): string
-            {
-                return $this->content;
-            }
-
-            public function getMetadata(?string $key = null)
-            {
-                return null;
-            }
-        };
+        return Stream::create($this->body);
     }
 
     public function withBody(StreamInterface $body): ResponseInterface

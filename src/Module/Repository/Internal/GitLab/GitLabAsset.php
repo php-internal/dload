@@ -62,7 +62,7 @@ final class GitLabAsset extends Asset implements Destroyable
     {
         $response = $this->api->downloadArtifact($this->release->getRepository()->getName(), $this->release->getTag(), $this->getName());
 
-        yield from StreamReader::chunks($response->getBody(), $progress);
+        yield from StreamReader::body($response, $progress);
     }
 
     #[\Override]

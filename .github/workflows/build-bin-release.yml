@@ -136,6 +136,10 @@ jobs:
       - name: Install Composer dependencies
         run: composer install --no-dev --prefer-dist --ignore-platform-reqs
 
+      # The binary ships Guzzle as its HTTP client; the PHAR and Composer installs pick theirs at runtime.
+      - name: Bundle Guzzle
+        run: composer require guzzlehttp/guzzle:~7.0 --update-no-dev --prefer-dist --ignore-platform-reqs --no-interaction --no-progress
+
       - name: Create build directories
         run: mkdir -p .build/phar .build/bin dist
 
@@ -214,6 +218,10 @@ jobs:
 
       - name: Install Composer dependencies
         run: composer install --no-dev --prefer-dist --ignore-platform-reqs
+
+      # The binary ships Guzzle as its HTTP client; the PHAR and Composer installs pick theirs at runtime.
+      - name: Bundle Guzzle
+        run: composer require guzzlehttp/guzzle:~7.0 --update-no-dev --prefer-dist --ignore-platform-reqs --no-interaction --no-progress
 
       - name: Create build directories
         run: New-Item -Path ".build\phar", ".build\bin" -ItemType Directory -Force
