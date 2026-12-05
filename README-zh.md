@@ -96,7 +96,7 @@ composer require internal/dload
 [![License](https://img.shields.io/packagist/l/internal/dload.svg?style=flat-square)](LICENSE.md)
 [![Total DLoads](https://img.shields.io/packagist/dt/internal/dload.svg?style=flat-square)](https://packagist.org/packages/internal/dload/stats)
 
-如果项目中已安装 Guzzle 7 或 Symfony HttpClient 6.4+，DLoad 会通过它发送 HTTP 请求，否则使用 PHP 流。这种后备方式需要启用 `allow_url_fopen`，访问 HTTPS 还需要 `ext-openssl`，并遵循 `http_proxy`、`https_proxy` 和 `no_proxy` 环境变量。
+如果项目中已安装 Guzzle 7 或 Symfony HttpClient 6.4+，DLoad 会通过它发送 HTTP 请求，否则使用 PHP 流。这种后备方式需要启用 `allow_url_fopen`，访问 HTTPS 还需要 `ext-openssl`，并遵循 `http_proxy`、`https_proxy` 和 `no_proxy` 环境变量。独立二进制文件自带 Guzzle。
 
 ### 快速上手
 

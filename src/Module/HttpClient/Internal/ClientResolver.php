@@ -46,6 +46,8 @@ final class ClientResolver
 
         return new GuzzleClient($idle + [
             'stream' => true,
+            // Guzzle leaves finding the CA bundle to OpenSSL, which a statically built PHP may point nowhere.
+            'verify' => CaBundle::find() ?? true,
             'headers' => ['User-Agent' => $userAgent],
         ]);
     }
@@ -57,6 +59,7 @@ final class ClientResolver
         return new Psr18Client(HttpClient::create([
             'timeout' => self::TIMEOUT,
             'max_redirects' => 0,
+            'cafile' => CaBundle::find(),
             'headers' => ['User-Agent' => $userAgent],
         ]), $psr17, $psr17);
     }

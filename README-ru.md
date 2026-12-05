@@ -97,7 +97,7 @@ composer require internal/dload
 [![License](https://img.shields.io/packagist/l/internal/dload.svg?style=flat-square)](LICENSE.md)
 [![Total DLoads](https://img.shields.io/packagist/dt/internal/dload.svg?style=flat-square)](https://packagist.org/packages/internal/dload/stats)
 
-DLoad отправляет HTTP-запросы через Guzzle 7 или Symfony HttpClient 6.4+, если один из них установлен в проекте, а иначе — через потоки PHP. Этому запасному варианту нужен включённый `allow_url_fopen`, а для HTTPS — ещё и расширение `ext-openssl`; он учитывает переменные окружения `http_proxy`, `https_proxy` и `no_proxy`.
+DLoad отправляет HTTP-запросы через Guzzle 7 или Symfony HttpClient 6.4+, если один из них установлен в проекте, а иначе — через потоки PHP. Этому запасному варианту нужен включённый `allow_url_fopen`, а для HTTPS — ещё и расширение `ext-openssl`; он учитывает переменные окружения `http_proxy`, `https_proxy` и `no_proxy`. Автономный бинарь поставляется с Guzzle.
 
 ### Быстрый старт
 

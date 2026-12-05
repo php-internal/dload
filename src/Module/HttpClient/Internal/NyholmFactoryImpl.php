@@ -46,6 +46,9 @@ final class NyholmFactoryImpl implements Factory
     #[\Override]
     public function client(): ClientInterface
     {
-        return new RedirectingClient(ClientResolver::resolve('DLoad/' . Info::version()));
+        $client = ClientResolver::resolve('DLoad/' . Info::version());
+        $this->logger->debug('HTTP client: %s', $client::class);
+
+        return new RedirectingClient($client);
     }
 }

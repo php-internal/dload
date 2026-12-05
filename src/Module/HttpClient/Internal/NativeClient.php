@@ -20,17 +20,6 @@ use Psr\Http\Message\UriInterface;
  */
 final class NativeClient implements ClientInterface
 {
-    /** CA bundles of common distributions, for a PHP whose OpenSSL looks elsewhere. */
-    private const CA_BUNDLES = [
-        '/etc/ssl/certs/ca-certificates.crt',
-        '/etc/pki/tls/certs/ca-bundle.crt',
-        '/etc/ssl/ca-bundle.pem',
-        '/etc/ssl/cert.pem',
-        '/usr/local/etc/openssl/cert.pem',
-        '/opt/homebrew/etc/openssl@3/cert.pem',
-        '/usr/local/share/certs/ca-root-nss.crt',
-    ];
-
     /** Statuses whose response carries no body whatever `Content-Length` says. */
     private const NO_BODY = [204, 304];
 
@@ -76,7 +65,7 @@ final class NativeClient implements ClientInterface
         }
 
         $http['header'] = self::headerLines($request);
-        $caFile = self::caFile();
+        $caFile = CaBundle::find();
         $context = \stream_context_create([
             'http' => $http,
             'ssl' => $caFile === null ? [] : ['cafile' => $caFile],
@@ -239,41 +228,6 @@ final class NativeClient implements ClientInterface
             $value = \trim((string) \getenv($key));
             if ($value !== '') {
                 return $value;
-            }
-        }
-
-        return null;
-    }
-
-    /**
-     * Finds a CA bundle when OpenSSL's compiled-in bundle file is missing, as in a statically built PHP.
-     *
-     * The compiled-in directory is no proof: on RHEL `/etc/ssl/certs` exists but holds no hashed
-     * certificates, so only the bundle file and the environment overrides count.
-     */
-    private static function caFile(): ?string
-    {
-        // On Windows PHP checks certificates against the system store.
-        if (\PHP_OS_FAMILY === 'Windows'
-            || !\function_exists('openssl_get_cert_locations')
-            || (string) \ini_get('openssl.cafile') !== ''
-            || (string) \ini_get('openssl.capath') !== ''
-        ) {
-            return null;
-        }
-
-        /** @var array{default_cert_file: string, default_cert_file_env: string, default_cert_dir_env: string} $locations */
-        $locations = \openssl_get_cert_locations();
-        if (\getenv($locations['default_cert_file_env']) !== false
-            || \getenv($locations['default_cert_dir_env']) !== false
-            || \is_file($locations['default_cert_file'])
-        ) {
-            return null;
-        }
-
-        foreach (self::CA_BUNDLES as $bundle) {
-            if (\is_readable($bundle)) {
-                return $bundle;
             }
         }
 

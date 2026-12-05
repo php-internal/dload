@@ -17,6 +17,9 @@ COPY . .
 
 RUN composer install --no-dev --prefer-dist --ignore-platform-reqs
 
+# The binary ships Guzzle as its HTTP client; the PHAR and Composer installs pick theirs at runtime.
+RUN composer require guzzlehttp/guzzle:~7.0 --update-no-dev --prefer-dist --ignore-platform-reqs --no-interaction --no-progress
+
 # Create build directories
 RUN mkdir -p .build/phar .build/bin
 
