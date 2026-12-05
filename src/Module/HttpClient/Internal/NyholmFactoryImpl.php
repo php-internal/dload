@@ -13,7 +13,6 @@ use Nyholm\Psr7\Uri;
 use Psr\Http\Client\ClientInterface;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\UriInterface;
-use Symfony\Component\HttpClient\Psr18Client;
 
 /**
  * @internal
@@ -47,12 +46,6 @@ final class NyholmFactoryImpl implements Factory
     #[\Override]
     public function client(): ClientInterface
     {
-        return new RedirectingClient((new Psr18Client())->withOptions([
-            'timeout' => 30,
-            'max_redirects' => 0,
-            'headers' => [
-                'User-Agent' => 'DLoad/' . Info::version(),
-            ],
-        ]));
+        return new RedirectingClient(ClientResolver::resolve('DLoad/' . Info::version()));
     }
 }

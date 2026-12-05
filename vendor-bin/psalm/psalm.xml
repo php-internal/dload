@@ -21,6 +21,24 @@
         </ignoreFiles>
     </projectFiles>
     <issueHandlers>
+        <!-- Guzzle and Symfony HttpClient are optional: the resolver uses them only when the host installed them. -->
+        <UndefinedClass>
+            <errorLevel type="suppress">
+                <referencedClass name="GuzzleHttp\Client"/>
+                <referencedClass name="Symfony\Component\HttpClient\HttpClient"/>
+                <referencedClass name="Symfony\Component\HttpClient\Psr18Client"/>
+            </errorLevel>
+        </UndefinedClass>
+        <InvalidReturnType>
+            <errorLevel type="suppress">
+                <file name="src/Module/HttpClient/Internal/ClientResolver.php"/>
+            </errorLevel>
+        </InvalidReturnType>
+        <InvalidReturnStatement>
+            <errorLevel type="suppress">
+                <file name="src/Module/HttpClient/Internal/ClientResolver.php"/>
+            </errorLevel>
+        </InvalidReturnStatement>
         <MissingConstructor>
             <errorLevel type="suppress">
                 <directory name="src/Module/Config"/>

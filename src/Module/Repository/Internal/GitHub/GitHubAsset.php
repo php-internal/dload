@@ -63,7 +63,7 @@ final class GitHubAsset extends Asset implements Destroyable
     {
         $response = $this->api->request(Method::Get, $this->getUri());
 
-        yield from StreamReader::chunks($response->getBody(), $progress);
+        yield from StreamReader::body($response, $progress);
     }
 
     #[\Override]

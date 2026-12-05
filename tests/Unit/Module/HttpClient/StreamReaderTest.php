@@ -6,8 +6,10 @@ namespace Internal\DLoad\Tests\Unit\Module\HttpClient;
 
 use Internal\DLoad\Module\HttpClient\StreamReader;
 use Internal\DLoad\Tests\Unit\Module\HttpClient\Stub\StreamStub;
+use Nyholm\Psr7\Response;
 use Testo\Assert;
 use Testo\Codecov\Covers;
+use Testo\Expect;
 use Testo\Test;
 
 #[Covers(StreamReader::class)]
@@ -91,5 +93,63 @@ final class StreamReaderTest
         \iterator_to_array(StreamReader::chunks($stream, chunkSize: 16));
 
         Assert::same($stream->readLengths, [16]);
+    }
+
+    #[Test]
+    public function bodyTakesTheTotalFromContentLengthWhenTheStreamHasNoSize(): void
+    {
+        $response = new Response(200, ['Content-Length' => '5'], new StreamStub(['abc', 'de']));
+
+        Assert::same(self::totals($response), [5, 5]);
+    }
+
+    #[Test]
+    public function bodyPrefersTheStreamSize(): void
+    {
+        $response = new Response(200, ['Content-Length' => '99'], new StreamStub(['abc', 'de'], size: 5));
+
+        Assert::same(self::totals($response), [5, 5]);
+    }
+
+    #[Test]
+    public function bodyIgnoresContentLengthOfAnEncodedBody(): void
+    {
+        $response = new Response(200, ['Content-Length' => '3', 'Content-Encoding' => 'gzip'], new StreamStub(['abc', 'de']));
+
+        Assert::same(self::totals($response), [null, null]);
+    }
+
+    #[Test]
+    public function bodyFailsWhenItEndsShortOfContentLength(): void
+    {
+        $response = new Response(200, ['Content-Length' => '10'], new StreamStub(['abc', 'de']));
+
+        Expect::exception(\RuntimeException::class)->withMessage('The response body ended after 5 of 10 bytes.');
+
+        \iterator_to_array(StreamReader::body($response));
+    }
+
+    /**
+     * Symfony reports `Content-Length` as the size of a body it decodes, so the sizes differ by design.
+     */
+    #[Test]
+    public function bodyDoesNotCheckTheSizeOfAnEncodedBody(): void
+    {
+        $response = new Response(200, ['Content-Encoding' => 'gzip'], new StreamStub(['abc', 'de'], size: 10));
+
+        Assert::same(\iterator_to_array(StreamReader::body($response)), ['abc', 'de']);
+    }
+
+    /**
+     * @return list<int|null> The total reported after each chunk.
+     */
+    private static function totals(Response $response): array
+    {
+        $totals = [];
+        \iterator_to_array(StreamReader::body($response, static function (int $loaded, ?int $size) use (&$totals): void {
+            $totals[] = $size;
+        }));
+
+        return $totals;
     }
 }
