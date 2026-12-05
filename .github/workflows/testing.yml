@@ -40,7 +40,7 @@ jobs:
         matrix.client,
         matrix.dependencies == 'lowest' && '--prefer-lowest' || ''
         ) }}
-      codecov: ${{ matrix.client == 'native' }}
+      codecov: true
       codecov-php: '8.2'
       codecov-dependencies: locked
     secrets:

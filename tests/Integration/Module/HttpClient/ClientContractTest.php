@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Internal\DLoad\Tests\Integration\Module\HttpClient;
 
 use GuzzleHttp\Client as GuzzleClient;
+use Internal\DLoad\Info;
 use Internal\DLoad\Module\HttpClient\Internal\ClientResolver;
 use Internal\DLoad\Module\HttpClient\Internal\NativeClient;
 use Internal\DLoad\Module\HttpClient\Internal\NyholmFactoryImpl;
@@ -57,7 +58,7 @@ final class ClientContractTest
     {
         $echo = $this->echo($this->factory->request(Method::Get, LocalServer::url('/echo'), ['X-Token' => 'secret']));
 
-        Assert::string($echo['headers']['user-agent'])->startsWith('DLoad/');
+        Assert::same($echo['headers']['user-agent'], 'DLoad/' . Info::version());
         Assert::same($echo['headers']['x-token'], 'secret');
     }
 
